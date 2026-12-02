@@ -726,7 +726,7 @@ ui_member_load_budget_cases:
 # 給 test_open_public_page_without_horizontal_scroll / test_open_member_page_without_horizontal_scroll 用：
 # 一筆 = 一頁在手機寬度下不應出現橫向捲軸；known_issue 為已知問題（xfail）
 ui_public_mobile_layout_cases:
-  - {id: home, path: /, width: 390, height: 844, known_issue: "首頁在 390px 寬有 4px 橫向溢出"}
+  - {id: home, path: /, width: 390, height: 844, known_issue: "首頁在 390px 寬橫向溢出：「成為紳士會員」卡片的捲動滑入效果初始往右平移 20px（溢出 4px，捲到卡片後才消失），另外主視覺進場動畫 scale(1.02) 在載入後約 1.5 秒內最多溢出 8px"}
   - {id: for_men, path: /for-men, width: 390, height: 844}
   - {id: for_women, path: /for-women, width: 390, height: 844}
   - {id: plan, path: /plan, width: 390, height: 844}
