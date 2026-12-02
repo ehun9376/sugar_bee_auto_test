@@ -1,0 +1,133 @@
+# 給 test_get_robots 用：一筆 = robots.txt 預期要擋的路徑與 sitemap 位置
+api_robots_cases:
+  - id: default
+    disallow:
+      - /app/
+      - /login
+      - /api
+    sitemap_url: https://sugarbee.vip/sitemap.xml
+
+# 給 test_get_sitemap / test_open_all_sitemap_urls 用：一筆 = sitemap 的預期
+#   min_count：至少要有的網址數；required_urls：一定要列出的主要頁面；forbidden_prefixes：不可出現的網址開頭
+api_sitemap_cases:
+  - id: default
+    min_count: 100
+    required_urls:
+      - https://sugarbee.vip
+      - https://sugarbee.vip/for-men
+      - https://sugarbee.vip/for-women
+      - https://sugarbee.vip/plan
+      - https://sugarbee.vip/blog
+      - https://sugarbee.vip/about
+    forbidden_prefixes:
+      - https://sugarbee.vip/app
+      - https://sugarbee.vip/login
+      - https://sugarbee.vip/register
+
+# 給 test_get_manifest 用：一筆 = PWA manifest 的預期
+api_manifest_cases:
+  - id: default
+    start_url: /app/home
+    display: standalone
+    icon_sizes:
+      - 192x192
+      - 512x512
+
+# 給 test_open_all_page_links 用：一筆 = 爬 sitemap 所有頁面的連結 / 圖片檢查
+#   known_broken：已知的斷連結（目前 404，已回報）；出現清單外的斷連結或清單內的已修好，測試都會失敗
+#   - 首頁連到 7 篇不存在的文章
+#   - 6 篇文章連到 dating-profile-examples. （網址結尾多一個句點）
+api_page_link_cases:
+  - id: sitemap_pages
+    known_broken:
+      - https://sugarbee.vip/blog/fake-photos-detection
+      - https://sugarbee.vip/blog/how-to-be-sugar-baby-guide
+      - https://sugarbee.vip/blog/privacy-safety-guide
+      - https://sugarbee.vip/blog/sugar-daddy-profile-introduction-guide
+      - https://sugarbee.vip/blog/sugar-dating-legal
+      - https://sugarbee.vip/blog/sugar-dating-profile-examples
+      - https://sugarbee.vip/blog/sugar-dating-to-real-love-stories
+      - https://sugarbee.vip/blog/dating-profile-examples.
+
+# 給 test_access_member_api_without_valid_token 用：一筆 = 一支需要登入的 API，不帶 token / 帶假 token 時預期的狀態碼
+#   no_token_status：目前後端回 400（訊息「授權失敗，沒有存取令牌」），依 HTTP 規範應為 401，已回報
+api_unauthorized_cases:
+  - {id: user_me, endpoint: /user/me, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: user_myBlacklist, endpoint: /user/myBlacklist, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: user_othersViewHistory, endpoint: /user/othersViewHistory, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: user_referral_me, endpoint: /user/referral/me, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: user_firebase_token, endpoint: /user/firebase-token, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: honey_me, endpoint: /honey/me, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: honey_transactions, endpoint: /honey/transactions, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: honey_summary, endpoint: /honey/summary, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: honey_leaderboard, endpoint: /honey/leaderboard, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: honey_interaction_quota, endpoint: /honey/interaction-quota, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: honey_wheel, endpoint: /honey/wheel, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: honey_packs, endpoint: /honey/packs, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: match, endpoint: /match, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: match_liked_me, endpoint: /match/liked-me, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: match_likes_sent, endpoint: /match/likes-sent, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: match_candidates, endpoint: /match/candidates, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: coupon_my, endpoint: /coupon/my, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: purchase_myPurchaseRecord, endpoint: /purchase/myPurchaseRecord, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: daily_question_recent, endpoint: /daily-question/recent, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+  - {id: post_otherswish, endpoint: /post/otherswish, fake_token: invalid.token.value, no_token_status: [400, 401], fake_token_status: [401]}
+
+# 給 test_get_member_api_matching_contract 用：一筆 = 一支會員 API，回應需符合 api/model/contract_model.py 的合約
+api_contract_cases:
+  - {id: user_me, endpoint: /user/me}
+  - {id: honey_me, endpoint: /honey/me}
+  - {id: honey_transactions, endpoint: /honey/transactions}
+  - {id: honey_summary, endpoint: /honey/summary}
+  - {id: honey_leaderboard, endpoint: /honey/leaderboard}
+  - {id: honey_interaction_quota, endpoint: /honey/interaction-quota}
+  - {id: honey_wheel, endpoint: /honey/wheel}
+  - {id: honey_packs, endpoint: /honey/packs}
+  - {id: match_candidates, endpoint: /match/candidates}
+  - {id: match_likes_sent, endpoint: /match/likes-sent}
+  - {id: post_otherswish, endpoint: /post/otherswish}
+  - {id: daily_question_recent, endpoint: /daily-question/recent}
+  - {id: coupon_my, endpoint: /coupon/my}
+
+# 給 test_get_security_headers 用：一筆 = 一個網站頁面或 API 的安全標頭檢查
+#   required：必須存在且符合 regex 的標頭
+#   known_missing：目前缺少、建議補上的標頭（已回報；補上後測試會提醒移到 required）
+#   known_leaky：目前會洩漏技術資訊、建議移除的標頭（已回報；移除後測試會提醒刪掉）
+api_security_header_cases:
+  - id: site_home
+    target: site
+    path: /
+    required: {strict-transport-security: "max-age=\\d+", x-frame-options: "(?i)deny|sameorigin", x-content-type-options: "(?i)nosniff"}
+    known_missing: [content-security-policy, referrer-policy, permissions-policy]
+    known_leaky: [x-powered-by]
+  - id: site_member_home
+    target: site
+    path: /app/home
+    required: {strict-transport-security: "max-age=\\d+", x-frame-options: "(?i)deny|sameorigin", x-content-type-options: "(?i)nosniff"}
+    known_missing: [content-security-policy, referrer-policy, permissions-policy]
+    known_leaky: [x-powered-by]
+  - id: api
+    target: api
+    path: /user/me
+    required: {}
+    known_missing: [strict-transport-security, x-content-type-options, x-frame-options, content-security-policy]
+    known_leaky: [x-powered-by]
+
+# 給 test_preflight_cors 用：一筆 = 一個來源網域，API 是否應允許跨網域呼叫
+api_cors_cases:
+  - {id: own_site, origin: "https://sugarbee.vip", allowed: true}
+  - {id: other_site, origin: "https://test-evil.example.com", allowed: false}
+
+# 給 test_get_token_claims 用：一筆 = JWT 的檢查條件
+#   max_days：有效期上限（目前為 30 天；搭配「登出、改密碼不會撤銷 token」，建議縮短，已回報）
+api_token_claim_cases:
+  - {id: login_token, max_days: 30, allowed_algs: [HS256, RS256, ES256]}
+
+# 給 test_open_all_blog_articles_seo 用：一筆 = 部落格文章 SEO 檢查規則
+#   article_pattern：從 sitemap 篩出文章網址的 regex；required_og：每篇都要有的 og 標籤；article_types：JSON-LD 須包含其中一種
+api_blog_seo_cases:
+  - id: articles
+    article_pattern: "https://sugarbee\\.vip/blog/(?!latest$|featured$)[^/]+"
+    min_count: 5
+    required_og: [og:title, og:description, og:image, og:url, og:type]
+    article_types: [Article, BlogPosting, NewsArticle]

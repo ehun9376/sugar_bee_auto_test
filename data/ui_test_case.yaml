@@ -1,0 +1,768 @@
+# 給 test_login_with_invalid_account 用：一筆 = 一組錯誤帳密，預期登入失敗並跳出提示對話框
+ui_login_fail_cases:
+  - id: not_registered_email
+    email: test_not_exist_autotest@example.com
+    password: wrong-password-123
+    expected_message: 此信箱未註冊
+
+# 給 test_open_member_page_without_login 用：一筆 = 一個會員區頁面，未登入時應導回登入頁
+#（清單來自前端打包檔中的 /app/* 路由）
+ui_route_guard_cases:
+  - id: home
+    member_path: /app/home
+  - id: match
+    member_path: /app/match
+  - id: matches
+    member_path: /app/matches
+  - id: liked_me
+    member_path: /app/liked-me
+  - id: likes_sent
+    member_path: /app/likes-sent
+  - id: view
+    member_path: /app/view
+  - id: user
+    member_path: /app/user
+  - id: userinfo
+    member_path: /app/userinfo
+  - id: chat
+    member_path: /app/chat
+  - id: chatroom
+    member_path: /app/chatroom
+  - id: chatroomgroup
+    member_path: /app/chatroomgroup
+  - id: chatroomgroup_female
+    member_path: /app/chatroomgroup_female
+  - id: anonymous_chat
+    member_path: /app/anonymous-chat
+  - id: community
+    member_path: /app/community
+  - id: forum
+    member_path: /app/forum
+  - id: forum_complaint
+    member_path: /app/forum/complaint
+  - id: forum_vip
+    member_path: /app/forum/vip
+  - id: forumdetail
+    member_path: /app/forumdetail
+  - id: post
+    member_path: /app/post
+  - id: postforum
+    member_path: /app/postforum
+  - id: wishes
+    member_path: /app/wishes
+  - id: wish_interests
+    member_path: /app/wish-interests
+  - id: daily_question
+    member_path: /app/daily-question
+  - id: honey
+    member_path: /app/honey
+  - id: honey_shop
+    member_path: /app/honey/shop
+  - id: honey_store
+    member_path: /app/honey/store
+  - id: honey_checkout
+    member_path: /app/honey/checkout
+  - id: honey_wheel
+    member_path: /app/honey/wheel
+  - id: honey_leaderboard
+    member_path: /app/honey/leaderboard
+  - id: honey_transactions
+    member_path: /app/honey/transactions
+  - id: plan
+    member_path: /app/plan
+  - id: plan_angelcard
+    member_path: /app/plan/angelcard
+  - id: plan_blackcard
+    member_path: /app/plan/blackcard
+  - id: plan_blackcard_apply
+    member_path: /app/plan/blackcard/apply
+  - id: plan_blackcard_picks
+    member_path: /app/plan/blackcard/picks
+  - id: plan_blackcard_preferences
+    member_path: /app/plan/blackcard/preferences
+  - id: plan_tycoon
+    member_path: /app/plan/tycoon
+  - id: plan_welcome
+    member_path: /app/plan/welcome
+  - id: settingprofile
+    member_path: /app/settingprofile
+  - id: settingimage
+    member_path: /app/settingimage
+  - id: settingintro
+    member_path: /app/settingintro
+  - id: settingvoice
+    member_path: /app/settingvoice
+  - id: settingpassword
+    member_path: /app/settingpassword
+  - id: settingpayment
+    member_path: /app/settingpayment
+  - id: settingline
+    member_path: /app/settingline
+  - id: accountsetting
+    member_path: /app/accountsetting
+  - id: phoneverify
+    member_path: /app/phoneverify
+  - id: emailverify
+    member_path: /app/emailverify
+  - id: realverify
+    member_path: /app/realverify
+  - id: realverify2
+    member_path: /app/realverify2
+  - id: notify
+    member_path: /app/notify
+  - id: referral
+    member_path: /app/referral
+  - id: mycoupons
+    member_path: /app/mycoupons
+  - id: purchaserecord
+    member_path: /app/purchaserecord
+  - id: block
+    member_path: /app/block
+  - id: archive
+    member_path: /app/archive
+  - id: onboarding
+    member_path: /app/onboarding
+  - id: guide
+    member_path: /app/guide
+  - id: avatar_frame
+    member_path: /app/avatar-frame
+  - id: elite
+    member_path: /app/elite
+  - id: double11
+    member_path: /app/double11
+
+# 給 test_switch_match_tab 用：一筆 = 在配對頁點一個分頁，預期導到對應網址
+ui_match_tab_cases:
+  - id: matches
+    tab_name: 配對
+    tab_path: /app/matches
+  - id: liked_me
+    tab_name: 喜歡我的
+    tab_path: /app/liked-me
+  - id: likes_sent
+    tab_name: 我喜歡的
+    tab_path: /app/likes-sent
+
+# 給 test_edit_my_introduction 用：一筆 = 一次編輯自我介紹，實際內容為 prefix_時間_uuid8（測完用 API 還原）
+ui_intro_edit_cases:
+  - id: plain_text
+    intro_prefix: test_intro
+
+# 給 test_change_font_size 用：一筆 = 點一個字級按鈕，預期 localStorage 存的值
+ui_font_size_cases:
+  - id: small
+    label: 小
+    storage_value: small
+  - id: large
+    label: 大
+    storage_value: large
+
+# 給 test_change_language 用：一筆 = 切換到一個語言，預期帳號設定頁標題
+ui_language_cases:
+  - id: english
+    label: English
+    expected_title: Account Settings
+
+# 給 test_open_notifications 用：一筆 = 一則所有帳號都會有的通知標題
+ui_notify_cases:
+  - id: system_announcement
+    expected_title: 系統公告
+
+# 給 test_open_honey_section 用：一筆 = 在蜂蜜頁點一個入口按鈕，預期導到對應網址
+#（「蜂蜜商店」「購買蜂蜜」是付費入口，不列入）
+ui_honey_section_cases:
+  - id: transactions
+    label: 蜂蜜明細
+    section_path: /app/honey/transactions
+  - id: wheel
+    label: 每日轉盤
+    section_path: /app/honey/wheel
+  - id: leaderboard
+    label: 排行榜
+    section_path: /app/honey/leaderboard
+
+# 給 test_filter_honey_transactions 用：一筆 = 一個明細篩選；direction 決定用 API 資料算預期筆數的方式
+ui_honey_transaction_filter_cases:
+  - id: income
+    label: 收入
+    direction: income
+  - id: expense
+    label: 支出
+    direction: expense
+  - id: all
+    label: 全部
+    direction: all
+
+# 給 test_search_chat_with_no_match 用：一筆 = 搜尋一個不存在的名稱，實際關鍵字為 prefix_時間_uuid8
+ui_chat_search_cases:
+  - id: not_exist_name
+    keyword_prefix: test_search_nobody
+
+# 給 test_select_plan_option 用：一筆 = 選取一個 VIP 方案（只選取，不訂閱），預期卡片價格與底部訂閱按鈕文字
+# 也給 test_open_plan_page_from_nav 用：確認這些方案都有出現
+ui_plan_option_cases:
+  - id: seven_days
+    duration: VIP · 7 天
+    price: NT$899
+    period: 7 天
+  - id: one_month
+    duration: VIP · 1 個月
+    price: NT$1,499
+    period: 1 個月
+  - id: three_months
+    duration: VIP · 3 個月
+    price: NT$3,499
+    period: 3 個月
+
+# 給 test_open_black_card_detail 用：一筆 = 黑卡介紹頁預期顯示的價格
+ui_black_card_cases:
+  - id: yearly
+    price_text: NT$36,666／年
+
+# 給 test_dismiss_notification_prompt 用：一筆 = 點「稍後再說」後預期暫停提示的天數
+ui_notification_dismiss_cases:
+  - id: later
+    dismiss_days: 7
+
+# 給 test_switch_daily_question_day 用：一筆 = 點一個日期按鈕；day_index 對應 API /daily-question/recent 的第幾筆（0 = 今天）
+ui_daily_question_day_cases:
+  - id: yesterday
+    label: 昨天
+    day_index: 1
+
+# 給 test_type_daily_answer_without_submit 用：一筆 = 一段輸入內容（實際為 prefix_時間_uuid8，只輸入不送出）
+ui_daily_answer_cases:
+  - id: short_text
+    answer_prefix: test_answer
+
+# 給 test_submit_daily_answer / test_edit_daily_answer 用：一筆 = 一組每日一問回答設定
+#   answers：正常、適用任何題目的回答；送出用第 1 句，修改時換成和目前不同的那句（兩句輪流）
+#   visibility_label / visibility_note：只用「配對限定」，送出後畫面顯示的可見範圍文字
+ui_daily_answer_submit_cases:
+  - id: match_only
+    answers:
+      - 這題很難一句話說完，有機會可以慢慢聊～
+      - 每個人的想法都不太一樣，歡迎跟我分享你的看法。
+    visibility_label: 配對限定
+    visibility_note: 僅配對對象可見
+
+# 給 test_open_retired_route 用：一筆 = 一個已停用的舊路由，預期被導到的網址
+ui_retired_route_cases:
+  - id: community
+    retired_path: /app/community
+    target_path: /app/home
+  - id: forum
+    retired_path: /app/forum
+    target_path: /app/home
+  - id: tycoon
+    retired_path: /app/plan/tycoon
+    target_path: /app/plan/blackcard
+
+# 給 test_open_nearby_tab_with_location 用：一筆 = 一個模擬的所在位置，檢查前 check_count 位附近的人依距離排序
+ui_nearby_location_cases:
+  - id: new_taipei_banqiao
+    latitude: 25.0143
+    longitude: 121.4672
+    check_count: 5
+
+# 給 test_open_page_from_avatar_menu 用：一筆 = 頭像選單的一個項目，預期導到的網址
+ui_avatar_menu_cases:
+  - id: vip
+    label: VIP 會員專屬
+    target_path: /app/plan
+  - id: honey
+    label: 蜂蜜中心
+    target_path: /app/honey
+  - id: daily_question
+    label: 每日一問
+    target_path: /app/daily-question
+  - id: account
+    label: 帳號管理
+    target_path: /app/accountsetting
+  - id: subscribe
+    label: 訂閱
+    target_path: /app/plan
+
+# 給 test_open_avatar_menu 用：一筆 = 免費會員頭像選單上顯示的目前方案文字
+ui_avatar_menu_status_cases:
+  - id: free_member
+    plan_status: 未訂閱
+
+# 給 test_open_honey_shop 用：一筆 = 道具頁要確認的道具清單（名稱與蜂蜜價格，只確認顯示，不兌換）
+ui_honey_shop_cases:
+  - id: main_items
+    items:
+      - name: 訊息置頂
+        cost: 150
+      - name: 送禮物
+        cost: 150
+      - name: 誰看過我·單次
+        cost: 150
+      - name: 曝光加速
+        cost: 500
+      - name: 連登保護
+        cost: 100
+
+# 給 test_open_avatar_frame 用：一筆 = 預設使用中的頭像框名稱
+ui_avatar_frame_cases:
+  - id: default_frame
+    frame_name: 預設
+
+# 給 test_open_angel_card_detail 用：一筆 = 天使卡介紹頁預期顯示的價格（整段文字）
+ui_angel_card_cases:
+  - id: yearly
+    price_text: NT$36,666/ 年
+
+# 給 test_open_real_verify 用：一筆 = 驗證密語規則（prefix + 空格 + user id 後 digits 碼）
+ui_real_verify_cases:
+  - id: passphrase_rule
+    prefix: Sugarbee
+    digits: 4
+
+# 給 test_open_guide 用：一筆 = 互動指南的標題
+ui_guide_cases:
+  - id: guide
+    heading: 把每次聊天變得更穩一點
+
+# 給 test_change_password_with_invalid_input 用：一筆 = 一組會被擋下的密碼輸入與預期提示
+#（舊密碼一律是錯的假密碼，不會真的改到密碼）
+ui_password_invalid_cases:
+  - id: empty
+    old_password: ""
+    new_password: ""
+    confirm_password: ""
+    expected_message: 請輸入舊密碼
+  - id: confirm_mismatch
+    old_password: WrongOld123
+    new_password: NewPass123
+    confirm_password: NewPass999
+    expected_message: 密碼不相符
+  - id: too_short
+    old_password: WrongOld123
+    new_password: abc
+    confirm_password: abc
+    expected_message: 密碼至少需6個字元
+  - id: wrong_old_password
+    old_password: WrongOld123
+    new_password: NewPass123
+    confirm_password: NewPass123
+    expected_message: 舊密碼錯誤
+
+# 給 test_send_email_code_with_invalid_email 用：一筆 = 一個格式錯誤的信箱（不可放有效信箱，否則會真的寄信）
+ui_email_invalid_cases:
+  - id: no_at_sign
+    email: not-an-email
+    expected_message: 請輸入有效的電子信箱
+
+# 給 test_change_password_full_flow 用：一筆 = 一次真的改密碼再改回來
+#   temp_suffix：臨時密碼 = 原密碼 + temp_suffix（萬一沒改回來，可用此規則登入後手動改回）
+#   expected_message：變更成功的提示
+ui_password_change_cases:
+  - id: change_and_restore
+    temp_suffix: Tmp9
+    expected_message: 密碼更新成功
+
+# 給 test_edit_my_height 用：一筆 = 身高改為「目前身高 + delta」（測完用 API 還原）
+ui_height_edit_cases:
+  - id: plus_one
+    delta: 1
+
+# 給 test_toggle_email_notification 用：一筆 = 測完要還原的電子郵件通知設定
+#（後端沒有讀取這個設定的 API，無法備份原值，只能還原成預設的「開啟」）
+ui_email_notification_cases:
+  - id: restore_on
+    restore_allow: true
+
+# ===== 公開頁（不需登入） =====
+
+# 給 test_open_public_page_seo 用：一筆 = 一個公開頁的 SEO 預期值（h1 留空表示該頁沒有 h1，不檢查）
+ui_public_seo_cases:
+  - id: home
+    path: /
+    title: 高端交友平台推薦｜真人驗證、安全配對首選｜Sugarbee
+    h1: 台灣高端交友平台 Sugarbee，帶著目的來，免費就能聊
+    canonical: https://sugarbee.vip
+    robots: index, follow
+  - id: for_men
+    path: /for-men
+    title: Sugarbee 紳士專區｜真人驗證，精準認識優質女性會員
+    h1: 成為紳士會員，遇見真實的她
+    canonical: https://sugarbee.vip/for-men
+    robots: index, follow
+  - id: for_women
+    path: /for-women
+    title: Sugarbee 女性專區｜真人驗證，遇見成熟紳士
+    h1: 展現你的魅力，遇見成熟紳士
+    canonical: https://sugarbee.vip/for-women
+    robots: index, follow
+  - id: plan
+    path: /plan
+    title: Sugarbee VIP 方案｜解鎖完整高端交友體驗
+    h1: 會員方案
+    canonical: https://sugarbee.vip/plan
+    robots: index, follow
+  - id: about
+    path: /about
+    title: 關於 Sugarbee｜台灣真人審核的高端交友平台
+    h1: 把真實的人，留在你身邊
+    canonical: https://sugarbee.vip/about
+    robots: index, follow
+  - id: blog
+    path: /blog
+    title: Sugarbee 專欄｜高端交友、約會禮儀與兩性相處攻略
+    h1: 找到你的甜蜜生活方式
+    canonical: https://sugarbee.vip/blog
+    robots: index, follow
+  - id: register
+    path: /register
+    title: 註冊 Sugarbee｜免費建立帳號
+    h1: ""
+    canonical: https://sugarbee.vip
+    robots: noindex, follow
+
+# 給 test_open_not_found_page 用：一筆 = 一個不存在的網址
+ui_not_found_cases:
+  - id: random_path
+    path: /test_page_not_exist_autotest
+
+# 給 test_open_page_from_footer 用：一筆 = 點頁尾一個項目，預期導到的網址
+ui_footer_cases:
+  - id: for_women
+    label: 女性專區
+    target_path: /for-women
+  - id: for_men
+    label: 紳士專區
+    target_path: /for-men
+  - id: blog
+    label: 部落格
+    target_path: /blog
+  - id: plan
+    label: 會員方案
+    target_path: /plan
+  - id: about
+    label: 關於我們
+    target_path: /about
+
+# 給 test_switch_language 用：一筆 = 從目前語言切換到另一個語言，預期首頁 h1
+ui_language_switch_cases:
+  - id: to_english
+    current: 繁體中文
+    option: English
+    expected_h1: "Sugarbee, Taiwan's premium dating platform — come with a purpose, chat for free"
+
+# 給 test_open_page_from_mobile_menu 用：一筆 = 用手機寬度開選單點一個連結
+ui_mobile_menu_cases:
+  - id: blog
+    width: 390
+    height: 844
+    label: 部落格
+    href: /blog
+
+# 給 test_login_with_third_party_redirect 用：一筆 = 一個第三方登入，預期跳轉網址（regex，只驗證跳轉、不登入）
+ui_third_party_login_cases:
+  - id: line
+    provider: LINE
+    expected_url: ^https://access\.line\.me/
+  - id: google
+    provider: Google
+    expected_url: ^https://accounts\.google\.com/
+
+# 給 test_request_password_reset_with_invalid_email 用：一筆 = 格式錯誤的信箱（不可放有效信箱，否則會寄出重設密碼信）
+ui_forgot_password_invalid_cases:
+  - id: no_at_sign
+    email: not-an-email
+    expected_message: 請輸入正確的電子信箱
+
+# 給 test_send_register_code_with_invalid_input 用：一筆 = 註冊第 2 步一個無效輸入
+#（不可放有效信箱 / 手機號碼，否則會寄驗證信 / 發簡訊）
+ui_register_invalid_cases:
+  - id: invalid_email
+    field: email
+    field_label: 信箱
+    value: not-an-email
+    expected_message: 請輸入有效電子郵件
+  - id: invalid_phone
+    field: phone
+    field_label: 手機號碼
+    value: "123"
+    expected_message: 請輸入有效的手機號碼
+
+# 給 test_go_next_with_empty_register_form 用：一筆 = 第 2 步全空按「下一步」的預期提示
+ui_register_empty_cases:
+  - id: empty_form
+    expected_message: 請輸入有效電子郵件
+
+# 給 test_open_blog_section 用：一筆 = 從部落格首頁點進一個分類 / 城市頁，預期 title 與 h1
+ui_blog_section_cases:
+  - id: category_beginner
+    href: /blog/category/beginner
+    title: 新手入門｜Sugarbee 專欄
+    h1: 分類：新手入門
+  - id: category_trend
+    href: /blog/category/trend
+    title: 交友趨勢｜Sugarbee 專欄
+    h1: 分類：交友趨勢
+  - id: category_story
+    href: /blog/category/story
+    title: 交友故事｜Sugarbee 專欄
+    h1: 分類：交友故事
+  - id: category_sweet_heart
+    href: /blog/category/sweet-heart
+    title: 女性心得｜Sugarbee 專欄
+    h1: 分類：女性心得
+  - id: category_legal
+    href: /blog/category/legal
+    title: 交友安全與法律｜Sugarbee 專欄
+    h1: 分類：交友安全與法律
+  - id: category_strategy
+    href: /blog/category/strategy
+    title: 約會攻略｜Sugarbee 專欄
+    h1: 分類：約會攻略
+  - id: category_market
+    href: /blog/category/market
+    title: 交友數據｜Sugarbee 專欄
+    h1: 分類：交友數據
+  - id: city_taipei
+    href: /blog/city/taipei
+    title: 台北約會指南｜Sugarbee 專欄
+    h1: 城市指南：台北約會指南
+  - id: city_kaohsiung
+    href: /blog/city/kaohsiung
+    title: 高雄約會指南｜Sugarbee 專欄
+    h1: 城市指南：高雄約會指南
+  - id: city_hsinchu
+    href: /blog/city/hsinchu
+    title: 新竹約會指南｜Sugarbee 專欄
+    h1: 城市指南：新竹約會指南
+  - id: city_taichung
+    href: /blog/city/taichung
+    title: 台中約會指南｜Sugarbee 專欄
+    h1: 城市指南：台中約會指南
+  - id: city_tainan
+    href: /blog/city/tainan
+    title: 台南約會指南｜Sugarbee 專欄
+    h1: 城市指南：台南約會指南
+  - id: city_newtaipei
+    href: /blog/city/newtaipei
+    title: 新北約會指南｜Sugarbee 專欄
+    h1: 城市指南：新北約會指南
+
+# 給 test_open_honey_task 用：一筆 = 蜂蜜頁一個任務的前往按鈕，預期導到的網址
+#（「去回答」每日一問只在當天未回答時出現，所以不列入）
+ui_honey_task_cases:
+  - id: record_voice
+    label: 去錄製
+    target_path: /app/settingvoice
+
+# 給 test_go_through_onboarding 用：一筆 = 新手導覽總步數
+ui_onboarding_cases:
+  - id: five_steps
+    total: 5
+
+# 給 test_send_phone_code_with_invalid_phone 用：一筆 = 格式錯誤的手機號碼（不可放有效號碼，否則會發簡訊）
+ui_phone_invalid_cases:
+  - id: too_short
+    phone: "123"
+    expected_message: 請輸入有效的手機號碼
+
+# 給 test_open_ended_event 用：一筆 = 一個已結束的活動頁與預期顯示
+ui_ended_event_cases:
+  - id: double11
+    event_path: /app/double11
+    heading: 光棍節 VIP 限時特價
+    ended_message: 活動已結束，感謝參與！
+
+# 給 test_open_line_binding 用：一筆 = LINE 綁定連結預期的授權網址與 OAuth 參數
+ui_line_binding_cases:
+  - id: bind
+    authorize_url: https://access.line.me/oauth2/v2.1/authorize
+    expected_params:
+      response_type: code
+      client_id: "2007414931"
+      redirect_uri: https://sugarbee.vip/app/settingline
+      state: bind_sugarbee
+
+# 給 test_open_black_card_only_page 用：一筆 = 非黑卡會員開啟黑卡專屬頁，預期被導到的網址
+ui_black_card_only_cases:
+  - id: picks
+    path: /app/plan/blackcard/picks
+    redirect_path: /app/plan/blackcard
+
+# 給 test_force_logout_on_auth_error 用：一筆 = 模擬 /user/me 回一種認證錯誤（只在瀏覽器端攔截，不影響真實 token）
+#   preserved：登出前先寫入 localStorage、登出後應保留的偏好設定
+ui_auth_error_cases:
+  - id: unauthorized_401
+    status: 401
+    body:
+      message: Unauthorized
+    preserved:
+      sugarbee-theme: dark
+      sugarbee-font-size: large
+  - id: account_suspended_403
+    status: 403
+    body:
+      message: 帳號已停權
+      code: ACCOUNT_SUSPENDED
+    preserved:
+      sugarbee-theme: dark
+      sugarbee-font-size: large
+
+# 給 test_recover_from_network_glitch 用：一筆 = 模擬 /user/me 斷線的次數（前端會重試一次）
+ui_network_glitch_cases:
+  - id: fail_once
+    fail_times: 1
+
+# 給 test_open_shop_item_with_insufficient_honey 用：一筆 = 一個道具（名稱、價格）
+#（前置用 API 確認餘額 < 價格才執行；只開說明不按「使用」，不會扣蜂蜜）
+ui_insufficient_honey_cases:
+  - id: message_pin
+    name: 訊息置頂
+    cost: 150
+  - id: exposure_boost
+    name: 曝光加速
+    cost: 500
+
+# 給 test_open_public_page_without_errors 用：一筆 = 一個公開頁，載入後不應有 JS 錯誤或 console.error
+#   known_issue：已知問題（測試標為 xfail，修好後會 XPASS 提醒拿掉）
+ui_console_public_cases:
+  - id: home
+    path: /
+    known_issue: "首頁有 React hydration 錯誤 #418（伺服器與瀏覽器渲染的文字不一致）"
+  - id: for_men
+    path: /for-men
+  - id: for_women
+    path: /for-women
+  - id: plan
+    path: /plan
+  - id: about
+    path: /about
+  - id: blog
+    path: /blog
+  - id: login
+    path: /login
+  - id: register
+    path: /register
+
+# 給 test_open_member_page_without_errors 用：一筆 = 一個會員頁，載入後不應有 JS 錯誤或 console.error
+ui_console_member_cases:
+  - id: home
+    path: /app/home
+  - id: match
+    path: /app/match
+  - id: chat
+    path: /app/chat
+  - id: honey
+    path: /app/honey
+  - id: plan
+    path: /app/plan
+  - id: account_setting
+    path: /app/accountsetting
+  - id: wishes
+    path: /app/wishes
+  - id: daily_question
+    path: /app/daily-question
+
+# 給 test_my_photo_full_crud_flow 用：一筆 = 一張測試照片（上傳到第一個空格、再刪除；會經過 AI 審核，短暫出現在個人頁）
+#   max_photos：照片格總數；file：專案根目錄下的測試圖（純色 PNG，不含人像）
+ui_photo_crud_cases:
+  - id: plain_png
+    file: data/files/test_photo.png
+    max_photos: 6
+
+# 給 test_record_voice_intro_without_submit 用：一筆 = 錄音秒數（用假麥克風錄測試音，不送審）
+ui_voice_record_cases:
+  - id: five_seconds
+    seconds: 5
+
+# 給 test_open_member_page_in_english 用：一筆 = 一個會員頁以英文開啟時的翻譯檢查
+#   known_untranslated：已知尚未翻譯的介面文字（含 aria-label）；出現清單外的、或清單內已翻好的，測試都會失敗
+#   allowed：本來就該是中文的文字（例如語言名稱）
+ui_english_ui_cases:
+  - {id: home, path: /app/home, known_untranslated: [], allowed: [繁體中文]}
+  - {id: match, path: /app/match, known_untranslated: [喜歡, 略過, 關閉提示], allowed: [繁體中文]}
+  - {id: chat, path: /app/chat, known_untranslated: [], allowed: [繁體中文]}
+  - {id: honey, path: /app/honey, known_untranslated: [], allowed: [繁體中文]}
+  - {id: plan, path: /app/plan, known_untranslated: [了解詳情], allowed: [繁體中文]}
+  - {id: account_setting, path: /app/accountsetting, known_untranslated: [], allowed: [繁體中文]}
+  - {id: daily_question, path: /app/daily-question, known_untranslated: [], allowed: [繁體中文]}
+  - {id: notify, path: /app/notify, known_untranslated: [], allowed: [繁體中文]}
+  - {id: wishes, path: /app/wishes, known_untranslated: [], allowed: [繁體中文]}
+
+# 給 test_open_page_from_mobile_nav 用：一筆 = 手機寬度下點底部導覽一個項目，預期網址（regex）
+ui_mobile_nav_cases:
+  - {id: match, width: 390, height: 844, label: 配對, target: "/app/match(\\?|$)"}
+  - {id: chat, width: 390, height: 844, label: 聊天, target: "/app/chat(\\?|$)"}
+  - {id: wishes, width: 390, height: 844, label: 許願瓶, target: "/app/wishes(\\?|$)"}
+  - {id: profile, width: 390, height: 844, label: 個人, target: "/app/user\\?id=\\d+"}
+
+# 給 test_open_guest_page_when_logged_in 用：一筆 = 一個訪客頁，已登入時應被導到會員首頁
+ui_guest_page_cases:
+  - {id: login, guest_path: /login}
+  - {id: register, guest_path: /register}
+
+# 給 test_login_after_deep_link 用：一筆 = 未登入時想去的會員頁（已知問題：登入後一律回首頁）
+ui_deep_link_cases:
+  - {id: honey, member_path: /app/honey, known_issue: "登入後一律導到 /app/home，原本要去的頁面沒有保留"}
+
+# 給 test_change_font_size_keep_after_reload 用：一筆 = 字級按鈕與 localStorage 值
+ui_font_size_persist_cases:
+  - {id: large, label: 大, storage_value: large}
+
+# 給 test_change_language_keep_after_reload 用：一筆 = 語言按鈕與切換後帳號設定頁標題
+ui_language_persist_cases:
+  - {id: english, label: English, expected_title: Account Settings}
+
+# 給 test_open_public_page_within_budget / test_open_member_page_within_budget 用：一筆 = 一頁的載入時間門檻（毫秒）
+#（正式站速度會波動，門檻刻意放寬，用來抓明顯退步）
+ui_public_load_budget_cases:
+  - {id: home, path: /, dcl_budget_ms: 8000, load_budget_ms: 15000}
+  - {id: login, path: /login, dcl_budget_ms: 8000, load_budget_ms: 15000}
+  - {id: blog, path: /blog, dcl_budget_ms: 8000, load_budget_ms: 15000}
+ui_member_load_budget_cases:
+  - {id: home, path: /app/home, dcl_budget_ms: 8000, load_budget_ms: 15000}
+  - {id: match, path: /app/match, dcl_budget_ms: 8000, load_budget_ms: 15000}
+  - {id: honey, path: /app/honey, dcl_budget_ms: 8000, load_budget_ms: 15000}
+
+# 給 test_open_public_page_without_horizontal_scroll / test_open_member_page_without_horizontal_scroll 用：
+# 一筆 = 一頁在手機寬度下不應出現橫向捲軸；known_issue 為已知問題（xfail）
+ui_public_mobile_layout_cases:
+  - {id: home, path: /, width: 390, height: 844, known_issue: "首頁在 390px 寬有 4px 橫向溢出"}
+  - {id: for_men, path: /for-men, width: 390, height: 844}
+  - {id: for_women, path: /for-women, width: 390, height: 844}
+  - {id: plan, path: /plan, width: 390, height: 844}
+  - {id: about, path: /about, width: 390, height: 844}
+  - {id: blog, path: /blog, width: 390, height: 844}
+  - {id: login, path: /login, width: 390, height: 844}
+  - {id: register, path: /register, width: 390, height: 844}
+ui_member_mobile_layout_cases:
+  - {id: home, path: /app/home, width: 390, height: 844}
+  - {id: match, path: /app/match, width: 390, height: 844}
+  - {id: chat, path: /app/chat, width: 390, height: 844}
+  - {id: honey, path: /app/honey, width: 390, height: 844}
+  - {id: plan, path: /app/plan, width: 390, height: 844}
+  - {id: account_setting, path: /app/accountsetting, width: 390, height: 844}
+  - {id: daily_question, path: /app/daily-question, width: 390, height: 844}
+  - {id: wishes, path: /app/wishes, width: 390, height: 844}
+
+# 給 test_open_public_page_in_english 用：一筆 = 一個內容固定的公開頁以英文開啟時的翻譯檢查
+#（首頁、部落格會列出中文文章標題且隨時變動，不列入）
+ui_public_english_cases:
+  - id: for_men
+    path: /for-men
+    known_untranslated: [24小時客服支援, 三步驟，遇見真實的她, 切換深色模式, 建立紳士檔案, 成為 Sugarbee 男仕的優勢, 成為紳士會員，遇見真實的她, 準備好認識真實的她了嗎？, 瀏覽驗證會員, 真實身份保障, 真誠的互動, 立即加入, 開啟專屬互動, 隱私完整保護, 高品質社交圈, 高效精準配對]
+    allowed: [繁體中文]
+  - id: for_women
+    path: /for-women
+    known_untranslated: [三步驟，展現你的魅力, 享受被珍惜的互動, 切換深色模式, 安全有保障, 尊重與平等, 展現你的魅力，遇見成熟紳士, 建立個人檔案, 成為 Sugarbee 會員的好處, 準備好被珍惜了嗎？, 生活品質提升, 真實的連結, 立即免費加入, 立即加入, 被珍惜的感覺, 遇見欣賞你的人, 靈活的安排]
+    allowed: [繁體中文]
+  - {id: plan, path: /plan, known_untranslated: [切換深色模式, 會員方案], allowed: [繁體中文]}
+  - id: about
+    path: /about
+    known_untranslated: [免費註冊, 切換深色模式, 合法與透明, 尊重與對等, 我們堅持的事, 我們為什麼做 Sugarbee, 把真實的人，留在你身邊, 準備好認識真實的人了嗎？, 真實至上, 隱私與安全]
+    allowed: [繁體中文]
+  - {id: login, path: /login, known_untranslated: [切換深色模式], allowed: [繁體中文]}
+  - {id: register, path: /register, known_untranslated: [切換深色模式], allowed: [繁體中文]}
+
+# 給 test_scroll_home_candidates 用：一筆 = 首頁無限捲動的檢查（捲幾次、每次多少 px、至少要多出幾張卡片）
+ui_infinite_scroll_cases:
+  - {id: three_pages, scroll_times: 3, scroll_px: 20000, min_new_cards: 20}
