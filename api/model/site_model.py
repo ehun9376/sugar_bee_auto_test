@@ -36,3 +36,4 @@ class PageSeo(BaseModel):
     og: dict[str, str]
     jsonld_types: list[str]
     jsonld_errors: int
+    date_published: str | None = None

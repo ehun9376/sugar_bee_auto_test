@@ -102,7 +102,14 @@ def build_public_english_params():
             for c in _ui_cases()["ui_public_english_cases"]]
 
 
+def build_article_date_params():
+    return [pytest.param(c["path"], c["article_pattern"], c["timezone"], id=c["id"],
+                         marks=[pytest.mark.xfail(reason=c["known_issue"], strict=True)] if c.get("known_issue") else [])
+            for c in _ui_cases()["ui_article_date_cases"]]
+
+
 PARAMS = {
+    "test_open_page_article_dates": ("path,article_pattern,timezone", build_article_date_params()),
     "test_open_public_page_without_horizontal_scroll": ("path,width,height", build_public_mobile_layout_params()),
     "test_open_public_page_in_english": ("path,known_untranslated,allowed", build_public_english_params()),
     "test_login_after_deep_link": ("member_path", build_deep_link_params()),
@@ -187,6 +194,12 @@ def english_public_language(driver, base_url, get_config):
     driver.set_cookie(get_config.get("sugarbee_ui", "lang_cookie"), "en", base_url)
     driver.set_local_storage_before_load({StorageKey.MEMBER_LANG: "en"})
     yield
+
+
+@pytest.fixture
+def article_publish_dates(site_api_service, article_pattern, timezone):
+    """前置：用 API 取得每篇文章的發佈日期（JSON-LD datePublished 換算成指定時區）"""
+    return site_api_service.get_blog_article_publish_dates_and_verify(article_pattern, timezone)
 
 
 @pytest.fixture

@@ -627,7 +627,7 @@ ui_insufficient_honey_cases:
 ui_console_public_cases:
   - id: home
     path: /
-    known_issue: "首頁有 React hydration 錯誤 #418（伺服器與瀏覽器渲染的文字不一致）"
+    known_issue: "首頁 React hydration 錯誤 #418：文章卡片日期在伺服器與瀏覽器算出不同天（瀏覽器端時區換算錯誤，台灣使用者看到的日期早一天）"
   - id: for_men
     path: /for-men
   - id: for_women
@@ -766,3 +766,16 @@ ui_public_english_cases:
 # 給 test_scroll_home_candidates 用：一筆 = 首頁無限捲動的檢查（捲幾次、每次多少 px、至少要多出幾張卡片）
 ui_infinite_scroll_cases:
   - {id: three_pages, scroll_times: 3, scroll_px: 20000, min_new_cards: 20}
+
+# 給 test_open_page_article_dates 用：一筆 = 一個有文章卡片的頁面，卡片日期應等於 JSON-LD 發佈時間換算成 timezone 的日期
+#   article_pattern：從 sitemap 篩出文章網址的 regex；known_issue：已知問題（xfail）
+ui_article_date_cases:
+  - id: home
+    path: /
+    article_pattern: "https://sugarbee\\.vip/blog/(?!latest$|featured$)[^/]+"
+    timezone: Asia/Taipei
+    known_issue: "瀏覽器端時區換算錯誤：台灣時間 0~8 點發佈的文章，日期顯示早一天（也是首頁 hydration #418 的原因）"
+  - id: blog_latest
+    path: /blog/latest
+    article_pattern: "https://sugarbee\\.vip/blog/(?!latest$|featured$)[^/]+"
+    timezone: Asia/Taipei

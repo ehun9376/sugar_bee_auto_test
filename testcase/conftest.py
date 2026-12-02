@@ -19,6 +19,7 @@ from common.file_reader import ROOT_DIR, read_config, read_json
 from core.rest_client import RestClient
 from page_object.playwright_driver.playwright_driver import PlaywrightDriver
 from service.api.honey_service import HoneyApiService
+from service.api.site_service import SiteApiService
 from service.api.user_service import UserApiService
 
 
@@ -124,6 +125,23 @@ def member_token(user_api_service, member_account, account_lock):
     """測試帳號以 API 登入取得的 token（每個 worker 只登入一次）"""
     with account_lock:
         return user_api_service.login_with_email_and_verify(member_account)
+
+
+@pytest.fixture(scope="session")
+def site_client(get_config):
+    """網站本身（不是 api.sugarbee.vip）"""
+    return RestClient(get_config.get("sugarbee_ui", "base_url"), timeout=20)
+
+
+@pytest.fixture(scope="session")
+def absolute_client():
+    """用完整網址請求（CDN 圖片等），base_url 為空"""
+    return RestClient("", timeout=20)
+
+
+@pytest.fixture(scope="session")
+def site_api_service(site_client, absolute_client):
+    return SiteApiService(site_client, absolute_client)
 
 
 @pytest.fixture(scope="session")

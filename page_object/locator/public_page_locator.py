@@ -44,6 +44,13 @@ class PublicPageLocator:
         "沒有文章提示", '//main//p[contains(normalize-space(),"目前沒有文章") or contains(normalize-space(),"即將推出")]')
 
     @staticmethod
+    def article_card_date(href: str) -> CoreLocator:
+        """文章卡片（連到 href）上的發佈日期，例如「2026年10月23日」"""
+        return CoreLocator(f"文章 {href} 的日期",
+                           f'(//main//a[@href="{href}" and .//h3]//span[contains(normalize-space(),"年") '
+                           f'and contains(normalize-space(),"月") and contains(normalize-space(),"日")])[1]')
+
+    @staticmethod
     def blog_section_link(href: str) -> CoreLocator:
         """部落格首頁上的分類 / 城市入口（分類導覽列、城市卡片）"""
         return CoreLocator(f"部落格入口 {href}", f'//main//a[@href="{href}"]', visible_only=True)

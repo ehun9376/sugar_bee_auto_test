@@ -76,7 +76,7 @@ class SiteOperation:
         parsed = urlparse(url)
         res = self.path.get_read_page(parsed.path or "/", _HEADERS)
         text = res.text if res.status_code == 200 else ""
-        types, errors = [], 0
+        types, errors, published = [], 0, None
         for block in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', text, re.S):
             try:
                 data = json.loads(block)
@@ -85,6 +85,8 @@ class SiteOperation:
                 continue
             nodes = data if isinstance(data, list) else data.get("@graph", [data])
             types += [str(n.get("@type")) for n in nodes if isinstance(n, dict)]
+            published = published or next((n["datePublished"] for n in nodes
+                                           if isinstance(n, dict) and n.get("datePublished")), None)
         return PageSeo(
             url=url, status=res.status_code,
             title=html.unescape((re.findall(r"<title>(.*?)</title>", text) or [""])[0]),
@@ -92,4 +94,4 @@ class SiteOperation:
             canonicals=re.findall(r'<link rel="canonical" href="([^"]+)"', text),
             descriptions=[html.unescape(d) for d in re.findall(r'<meta name="description" content="([^"]*)"', text)],
             og={k: html.unescape(v) for k, v in re.findall(r'<meta property="(og:[a-z_:]+)" content="([^"]*)"', text)},
-            jsonld_types=types, jsonld_errors=errors)
+            jsonld_types=types, jsonld_errors=errors, date_published=published)

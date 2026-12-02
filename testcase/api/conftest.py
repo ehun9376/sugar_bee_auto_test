@@ -2,10 +2,8 @@
 import pytest
 
 from common.file_reader import ROOT_DIR, read_yaml
-from core.rest_client import RestClient
 from service.api.auth_check_service import AuthCheckApiService
 from service.api.security_service import SecurityApiService
-from service.api.site_service import SiteApiService
 
 # ---------- 測試參數（yaml → pytest.param） ----------
 
@@ -83,21 +81,7 @@ def pytest_generate_tests(metafunc):
 
 # ---------- Service ----------
 
-@pytest.fixture(scope="session")
-def site_client(get_config):
-    """網站本身（不是 api.sugarbee.vip）"""
-    return RestClient(get_config.get("sugarbee_ui", "base_url"), timeout=20)
-
-
-@pytest.fixture(scope="session")
-def absolute_client():
-    """用完整網址請求（CDN 圖片等），base_url 為空"""
-    return RestClient("", timeout=20)
-
-
-@pytest.fixture(scope="session")
-def site_api_service(site_client, absolute_client):
-    return SiteApiService(site_client, absolute_client)
+# site_client、absolute_client、site_api_service 在 testcase/conftest.py（API、UI 共用）
 
 
 @pytest.fixture(scope="session")

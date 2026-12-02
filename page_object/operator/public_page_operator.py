@@ -65,3 +65,12 @@ class PublicPageOperator(BaseOperator):
 
     def get_first_article_href(self) -> str | None:
         return self.driver.get_attribute(L.FIRST_ARTICLE_LINK, "href")
+
+    def get_article_card_hrefs(self) -> list[str]:
+        return self.driver.get_all_attributes(L.ARTICLE_CARD, "href")
+
+    def get_article_card_date(self, href: str) -> str:
+        return self.driver.get_text(L.article_card_date(href))
+
+    def wait_for_page_idle(self) -> None:
+        self.driver.wait_for_idle()

@@ -1,5 +1,8 @@
 import re
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 
 import allure
 
@@ -123,3 +126,16 @@ class SiteApiService:
         articles = [u for u in urls if re.fullmatch(pattern, u)]
         assert len(articles) >= min_count, f"部落格文章應至少 {min_count} 篇，實際 {len(articles)} 篇"
         return articles
+
+    @allure.step("API 取得每篇部落格文章的發佈日期（換算成 {timezone} 的日期）")
+    def get_blog_article_publish_dates_and_verify(self, pattern: str, timezone: str) -> dict[str, str]:
+        """回傳 {文章路徑: 「YYYY年M月D日」}，日期依 JSON-LD 的 datePublished 換算成指定時區"""
+        urls = self.get_blog_article_urls_and_verify(pattern, 1)
+        with ThreadPoolExecutor(6) as pool:
+            pages = list(pool.map(self.site.get_page_seo, urls))
+        dates = {}
+        for p in pages:
+            assert p.date_published, f"{p.url} 的 JSON-LD 沒有 datePublished"
+            local = datetime.fromisoformat(p.date_published.replace("Z", "+00:00")).astimezone(ZoneInfo(timezone))
+            dates[urlparse(p.url).path] = f"{local.year}年{local.month}月{local.day}日"
+        return dates

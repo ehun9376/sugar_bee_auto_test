@@ -98,3 +98,13 @@ def test_open_public_page_without_horizontal_scroll(frontend_health_service, pat
 @allure.severity(allure.severity_level.MINOR)
 def test_open_public_page_in_english(english_public_language, public_i18n_service, path, known_untranslated, allowed):
     public_i18n_service.open_page_in_english_and_verify(path, known_untranslated, allowed)
+
+
+@allure.feature("Sugarbee UI Test")
+@allure.story("部落格")
+@allure.title("文章卡片日期與發佈時間一致")
+@allure.description("前置用 API 取得每篇文章 JSON-LD 的發佈時間並換算成台灣日期；開啟頁面等瀏覽器接手後，"
+                    "確認每張文章卡片的日期都正確（已知時區換算錯誤的頁面標為 xfail）")
+@allure.severity(allure.severity_level.NORMAL)
+def test_open_page_article_dates(article_publish_dates, public_page_service, path, article_pattern, timezone):
+    public_page_service.open_page_article_dates_and_verify(path, article_publish_dates)

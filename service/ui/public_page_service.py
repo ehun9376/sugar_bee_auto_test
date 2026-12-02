@@ -81,3 +81,18 @@ class PublicPageService:
         else:
             assert self.public.is_blog_empty_message_hidden(), f"有 {count} 篇文章時不應顯示「目前沒有文章」"
         return count
+
+    @allure.step("UI 開啟 {path}，文章卡片日期應等於發佈時間換算成台灣時間的日期")
+    def open_page_article_dates_and_verify(self, path: str, expected_dates: dict[str, str]) -> int:
+        """回傳比對的卡片數；expected_dates 為 {文章路徑: 「YYYY年M月D日」}"""
+        self.public.open(path)
+        self.public.wait_for_page_idle()  # 等瀏覽器接手（hydration）後再讀，比對使用者實際看到的日期
+        hrefs = [h for h in dict.fromkeys(self.public.get_article_card_hrefs()) if h in expected_dates]
+        assert hrefs, f"{path} 沒有可比對的文章卡片"
+        mismatches = []
+        for href in hrefs:
+            shown = self.public.get_article_card_date(href)
+            if shown != expected_dates[href]:
+                mismatches.append(f"{href}：畫面 {shown}，應為 {expected_dates[href]}")
+        assert not mismatches, f"{path} 有 {len(mismatches)} 張卡片日期不對：" + "；".join(mismatches[:5])
+        return len(hrefs)
