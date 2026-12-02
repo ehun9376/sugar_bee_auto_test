@@ -23,7 +23,16 @@ pytest testcase/api                     # 只跑 API 測試
 
 - 要不要開瀏覽器視窗：改 `config/config.ini` 的 `[run] headed = true/false`（目前是 `false`）。
 - 測試帳號放在 `config/token.json`（已加進 gitignore，不可 commit）。登入狀態會自動寫到 `.auth/member.json`。
-- 報告：有安裝 allure CLI 的話，跑完會自動產生 `allure-report/`。
+- 報告會分版本保存，每次執行 `pytest` 都產生一個新版本：
+  - 原始結果存在 `allure-results/<開始時間>[_label]/`；有安裝 allure CLI 的話，報告會產生在 `allure-report/<同名>/`。
+  - `allure-report/latest` 永遠指向最新的版本。
+  - 想加上版本號，用 `pytest --run-label v1.2`，資料夾名稱會變成 `20261202-150030_v1.2` 這種格式。
+  - `allure-report/index.html` 是版本清單頁，每次跑完會自動更新。最新的版本在最上面，每一列有通過、失敗、略過數和 git commit，點進去就是該版的報告。
+  - 開啟方式建議用 `allure open allure-report`。直接打開 index.html 的話，部分瀏覽器會一直停在 Loading。
+  - 改成分版本之前的舊累積報告，搬到了 `allure-report/legacy/`，在版本清單裡顯示為「改成分版本前」。
+  - 每一版的報告首頁會顯示 Environment：run_id、base_url、git commit、worker 數。
+  - 產生新報告前，會沿用上一版的 history，所以趨勢圖可以比較各版本的結果。
+  - `allure-results/` 根目錄下約有 5 萬個檔案，是改成分版本之前累積的舊結果，沒有刪除。新版本只讀自己的資料夾，不受影響。
 
 ## 3. 結構
 
@@ -109,7 +118,11 @@ pytest testcase/api                     # 只跑 API 測試
 - **改密碼測試**（`test_change_password_full_flow`）：
   - 臨時密碼是「原密碼 + `Tmp9`」，teardown 會改回原密碼。
   - 萬一沒改回，用這個規則登入後手動改回。
-  - **不能平行執行**：用 xdist 時要把它獨立出來，否則其他測試登入會失敗。
+- **平行執行**：`pytest.ini` 設定 `-n 4`，4 個 worker 同時跑，完整測試約 4 分 45 秒。要改回單一程序，執行 `pytest -n 0`。
+  - **帳號鎖** `.auth/account.lock`：改密碼的測試全程持有；所有登入動作也要先拿到這把鎖才能登入。
+  - **群組鎖** `.auth/group_*.lock`：同一群組的測試共用一把鎖，不論分到哪個 worker 都會依序執行。群組對照表是 `testcase/conftest.py` 的 `SERIAL_GROUPS`（個人資料、蜂蜜餘額、滑卡）。新增會改帳號資料的測試時，記得加進對照表。
+  - **為什麼不用 xdist 的 `--dist loadgroup`**：在 pytest 9.2 + xdist 3.8 下它沒有作用，曾因此讓兩個個人資料測試同時執行，把自我介紹寫壞（已用 API 改回「我超帥」）。
+  - **登入狀態檔**：每個 worker 各寫一份 `.auth/member_gw*.json`。
 - **每天只能做一次的測試**：每日一問的送出 / 修改、按喜歡（每天 3 次）。條件不符時會自動略過，所以每次跑都會有 2 到 3 個 skipped，這是正常的。
 - **電子郵件通知的還原**：後端沒有讀取這個設定的 API，只能還原成「開啟」。
 - **不定義危險按鈕**：購買、付款、使用道具、搭話、去聊天、公開回答、刪除帳號這些按鈕，Locator 一律不定義，避免誤點。之後新增 Locator 時請維持這個原則。

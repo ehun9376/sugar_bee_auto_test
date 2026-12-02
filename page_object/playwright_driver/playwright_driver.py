@@ -153,7 +153,15 @@ class PlaywrightDriver:
 
     # ---- 瀏覽器狀態 ----
     def get_local_storage(self, key: str) -> str | None:
-        return self.page.evaluate("k => window.localStorage.getItem(k)", key)
+        """頁面正在導頁時執行環境會被銷毀，等載入完成後重試"""
+        for attempt in range(3):
+            try:
+                return self.page.evaluate("k => window.localStorage.getItem(k)", key)
+            except PlaywrightError as e:
+                if "context was destroyed" not in str(e) or attempt == 2:
+                    raise
+                self.page.wait_for_load_state()
+        return None
 
     def set_local_storage(self, key: str, value: str) -> None:
         self.page.evaluate("([k, v]) => window.localStorage.setItem(k, v)", [key, value])
