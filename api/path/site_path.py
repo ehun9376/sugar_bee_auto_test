@@ -29,3 +29,6 @@ class AbsoluteUrlPath:
 
     def get_read_url(self, url: str, headers: dict) -> requests.Response:
         return self.client.get(url, headers=headers, allow_redirects=True)
+
+    def get_read_url_no_redirect(self, url: str, headers: dict) -> requests.Response:
+        return self.client.get(url, headers=headers, allow_redirects=False)

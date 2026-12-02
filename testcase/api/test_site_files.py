@@ -56,3 +56,30 @@ def test_open_all_page_links(site_api_service, known_broken):
 def test_open_all_blog_articles_seo(site_api_service, article_pattern, min_count, required_og, article_types):
     urls = site_api_service.get_blog_article_urls_and_verify(article_pattern, min_count)
     site_api_service.open_all_blog_articles_seo_and_verify(urls, len(urls), required_og, article_types)
+
+
+@allure.feature("Sugarbee API Test")
+@allure.story("轉址")
+@allure.title("舊網址以永久轉址導到正式網址")
+@allure.description("http → https、www → 不帶 www 都應為 301 / 308 永久轉址，保留路徑與查詢參數，最後回 200")
+@allure.severity(allure.severity_level.NORMAL)
+def test_follow_redirect(site_api_service, url, expected_final, statuses, max_hops):
+    site_api_service.follow_redirect_and_verify(url, expected_final, statuses, max_hops)
+
+
+@allure.feature("Sugarbee API Test")
+@allure.story("快取")
+@allure.title("網站 HTML 不被瀏覽器長期快取")
+@allure.description("確認頁面 HTML 的 Cache-Control 為 max-age=0 / no-cache / no-store，部署後使用者能拿到新版")
+@allure.severity(allure.severity_level.NORMAL)
+def test_get_html_cache_header(site_api_service, base_url, path):
+    site_api_service.get_html_cache_header_and_verify(base_url, path)
+
+
+@allure.feature("Sugarbee API Test")
+@allure.story("快取")
+@allure.title("靜態檔長期快取")
+@allure.description("抽查頁面引用的 /_next/static JS / CSS，確認 Cache-Control 有 immutable 且 max-age 至少一年")
+@allure.severity(allure.severity_level.MINOR)
+def test_get_static_asset_cache_headers(site_api_service, path, min_max_age, sample):
+    site_api_service.get_static_asset_cache_headers_and_verify(path, min_max_age, sample)

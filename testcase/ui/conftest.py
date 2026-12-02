@@ -108,7 +108,16 @@ def build_article_date_params():
             for c in _ui_cases()["ui_article_date_cases"]]
 
 
+def build_public_image_params():
+    return [pytest.param(c["path"], c["scroll_steps"], c["step_px"], id=c["id"]) for c in _ui_cases()["ui_public_image_cases"]]
+
+
+def build_public_control_name_params():
+    return [pytest.param(c["path"], c["known_unnamed"], id=c["id"]) for c in _ui_cases()["ui_public_control_name_cases"]]
+
 PARAMS = {
+    "test_open_public_page_without_broken_images": ("path,scroll_steps,step_px", build_public_image_params()),
+    "test_open_public_page_with_named_controls": ("path,known_unnamed", build_public_control_name_params()),
     "test_open_page_article_dates": ("path,article_pattern,timezone", build_article_date_params()),
     "test_open_public_page_without_horizontal_scroll": ("path,width,height", build_public_mobile_layout_params()),
     "test_open_public_page_in_english": ("path,known_untranslated,allowed", build_public_english_params()),

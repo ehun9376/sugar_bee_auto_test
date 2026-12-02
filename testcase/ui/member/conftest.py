@@ -255,7 +255,11 @@ def build_infinite_scroll_params():
             for c in _ui_cases()["ui_infinite_scroll_cases"]]
 
 
+def build_member_control_name_params():
+    return [pytest.param(c["path"], c["known_unnamed"], id=c["id"]) for c in _ui_cases()["ui_member_control_name_cases"]]
+
 PARAMS = {
+    "test_open_member_page_with_named_controls": ("path,known_unnamed", build_member_control_name_params()),
     "test_open_member_page_without_horizontal_scroll": ("path,width,height", build_member_mobile_layout_params()),
     "test_scroll_home_candidates": ("scroll_times,scroll_px,min_new_cards", build_infinite_scroll_params()),
     "test_open_guest_page_when_logged_in": ("guest_path", build_guest_page_params()),

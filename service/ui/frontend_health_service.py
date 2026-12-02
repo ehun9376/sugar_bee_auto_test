@@ -37,3 +37,23 @@ class FrontendHealthService:
         assert widths["scroll_width"] <= widths["client_width"], \
             f"{path} 在 {width}px 寬出現橫向捲軸：內容寬 {widths['scroll_width']} > 畫面寬 {widths['client_width']}"
         return widths
+
+    @allure.step("UI 開啟 {path} 並捲到底，畫面上的圖片都應載入成功")
+    def open_page_without_broken_images_and_verify(self, path: str, scroll_steps: int, step_px: int) -> None:
+        self.common.open(path)
+        self.common.scroll_through_page(scroll_steps, step_px)
+        self.common.wait_for_page_idle()
+        broken = self.common.get_broken_images()
+        assert not broken, f"{path} 有 {len(broken)} 張圖片載入失敗：{broken[:5]}"
+
+    @allure.step("UI 開啟 {path}，沒有名稱的圖示按鈕 / 連結數量應為 {known_unnamed} 個（已知）")
+    def open_page_with_named_controls_and_verify(self, path: str, known_unnamed: int) -> list[str]:
+        """回傳沒有名稱的控制項（給螢幕閱讀器用的 aria-label 等）"""
+        self.common.open(path)
+        self.common.wait_for_page_idle()
+        unnamed = self.common.get_unnamed_controls()
+        assert len(unnamed) <= known_unnamed, \
+            f"{path} 出現新的沒有名稱的按鈕 / 連結（{len(unnamed)} 個，已知 {known_unnamed}）：{unnamed[:5]}"
+        assert len(unnamed) == known_unnamed, \
+            f"{path} 沒有名稱的按鈕 / 連結已減少為 {len(unnamed)} 個，請更新 yaml 的 known_unnamed（原本 {known_unnamed}）"
+        return unnamed

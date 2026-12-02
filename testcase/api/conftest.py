@@ -56,7 +56,23 @@ def build_blog_seo_params():
             for c in _api_cases()["api_blog_seo_cases"]]
 
 
+def build_redirect_params():
+    return [pytest.param(c["url"], c["expected_final"], c["statuses"], c["max_hops"], id=c["id"])
+            for c in _api_cases()["api_redirect_cases"]]
+
+
+def build_html_cache_params():
+    return [pytest.param(c["path"], id=c["id"]) for c in _api_cases()["api_html_cache_cases"]]
+
+
+def build_static_cache_params():
+    return [pytest.param(c["path"], c["min_max_age"], c["sample"], id=c["id"]) for c in _api_cases()["api_static_cache_cases"]]
+
+
 PARAMS = {
+    "test_follow_redirect": ("url,expected_final,statuses,max_hops", build_redirect_params()),
+    "test_get_html_cache_header": ("path", build_html_cache_params()),
+    "test_get_static_asset_cache_headers": ("path,min_max_age,sample", build_static_cache_params()),
     "test_open_all_blog_articles_seo": ("article_pattern,min_count,required_og,article_types", build_blog_seo_params()),
     "test_get_member_api_matching_contract": ("endpoint", build_contract_params()),
     "test_get_security_headers": ("target,path,required,known_missing,known_leaky", build_security_header_params()),

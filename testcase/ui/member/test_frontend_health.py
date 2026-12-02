@@ -28,3 +28,13 @@ def test_open_member_page_within_budget(frontend_health_service, path, dcl_budge
 @allure.severity(allure.severity_level.NORMAL)
 def test_open_member_page_without_horizontal_scroll(frontend_health_service, path, width, height):
     frontend_health_service.open_page_without_horizontal_scroll_and_verify(path, width, height)
+
+
+
+@allure.feature("Sugarbee UI Test")
+@allure.story("無障礙")
+@allure.title("會員頁圖示按鈕都有名稱")
+@allure.description("檢查看得到的按鈕與連結都有可讀名稱（文字、aria-label、title、img alt），已知缺少的數量列在 yaml")
+@allure.severity(allure.severity_level.MINOR)
+def test_open_member_page_with_named_controls(frontend_health_service, path, known_unnamed):
+    frontend_health_service.open_page_with_named_controls_and_verify(path, known_unnamed)

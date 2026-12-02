@@ -123,6 +123,23 @@ class PlaywrightDriver:
             scroll_width: document.documentElement.scrollWidth,
             client_width: document.documentElement.clientWidth })""")
 
+    def get_broken_images(self) -> list[str]:
+        """畫面上有尺寸、但載入失敗（naturalWidth 為 0）的圖片網址"""
+        return self.page.evaluate("""() => [...document.querySelectorAll('img')]
+            .filter(i => i.currentSrc && !i.currentSrc.startsWith('data:') && i.getBoundingClientRect().width > 0)
+            .filter(i => i.complete && i.naturalWidth === 0).map(i => i.currentSrc)""")
+
+    def get_unnamed_controls(self) -> list[str]:
+        """看得到、但沒有可讀名稱（文字、aria-label、title、aria-labelledby、img alt）的按鈕與連結，回傳簡短描述"""
+        return self.page.evaluate("""() => [...document.querySelectorAll('button, [role=button], a[href]')].filter(b => {
+            const r = b.getBoundingClientRect();
+            if (!r.width || !r.height || getComputedStyle(b).visibility === 'hidden') return false;
+            const name = (b.innerText || '').trim() || b.getAttribute('aria-label') || b.getAttribute('title')
+                || b.getAttribute('aria-labelledby') || [...b.querySelectorAll('img[alt]')].map(i => i.alt.trim()).join('');
+            return !name;
+        }).map(b => b.tagName.toLowerCase() + (b.getAttribute('href') ? '[href=' + b.getAttribute('href') + ']' : '')
+            + ' .' + String(b.className && b.className.baseVal === undefined ? b.className : '').trim().split(/\\s+/).slice(0, 4).join('.'))""")
+
     def scroll_by(self, dy: int) -> None:
         logger.info("往下捲動 %s px", dy)
         self.page.mouse.wheel(0, dy)

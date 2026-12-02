@@ -6,3 +6,4 @@ requests
 pydantic
 pytest-xdist
 filelock
+pytest-rerunfailures

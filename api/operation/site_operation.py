@@ -3,7 +3,7 @@ import json
 import re
 from urllib.parse import urljoin, urlparse
 
-from api.model.site_model import Manifest, PageSeo, RobotsRules
+from api.model.site_model import CacheHeader, Manifest, PageSeo, RedirectHop, RobotsRules
 from api.path.site_path import AbsoluteUrlPath, SitePath
 from core.rest_client import RestClient
 
@@ -95,3 +95,32 @@ class SiteOperation:
             descriptions=[html.unescape(d) for d in re.findall(r'<meta name="description" content="([^"]*)"', text)],
             og={k: html.unescape(v) for k, v in re.findall(r'<meta property="(og:[a-z_:]+)" content="([^"]*)"', text)},
             jsonld_types=types, jsonld_errors=errors, date_published=published)
+
+    def get_redirect_chain(self, url: str, max_hops: int) -> list[RedirectHop]:
+        """依序請求並記錄每一次轉址（不自動跟隨），最多 max_hops 次"""
+        hops, current = [], url
+        for _ in range(max_hops + 1):
+            res = self.absolute.get_read_url_no_redirect(current, _HEADERS)
+            location = res.headers.get("location")
+            hops.append(RedirectHop(url=current, status=res.status_code, location=location))
+            if not (300 <= res.status_code < 400 and location):
+                break
+            current = urljoin(current, location)
+        return hops
+
+    def get_cache_header(self, url: str) -> CacheHeader:
+        res = self.absolute.get_read_url_no_redirect(url, _HEADERS)
+        value = res.headers.get("cache-control", "")
+        directives = {}
+        for part in value.split(","):
+            key, _, val = part.strip().partition("=")
+            if key:
+                directives[key.lower()] = val
+        return CacheHeader(url=url, status=res.status_code, cache_control=value, directives=directives)
+
+    def get_static_asset_urls(self, path: str, limit: int) -> list[str]:
+        """頁面 HTML 中引用的 /_next/static 檔案（完整網址）"""
+        res = self.path.get_read_page(path, _HEADERS)
+        base = self.path.client.base_url
+        found = re.findall(r'(/_next/static/[^"\'\s]+?\.(?:js|css))', res.text)
+        return [base + p for p in dict.fromkeys(found)][:limit]

@@ -131,3 +131,22 @@ api_blog_seo_cases:
     min_count: 5
     required_og: [og:title, og:description, og:image, og:url, og:type]
     article_types: [Article, BlogPosting, NewsArticle]
+
+# 給 test_follow_redirect 用：一筆 = 一個舊網址，應以永久轉址（301 / 308）轉到正式網址
+#   max_hops：最多允許幾次轉址（http://www 目前要 2 次：先轉 https 再去掉 www）
+api_redirect_cases:
+  - {id: http_root, url: "http://sugarbee.vip/", expected_final: "https://sugarbee.vip/", statuses: [301, 308], max_hops: 1}
+  - {id: http_path_query, url: "http://sugarbee.vip/blog?x=1", expected_final: "https://sugarbee.vip/blog?x=1", statuses: [301, 308], max_hops: 1}
+  - {id: www_https, url: "https://www.sugarbee.vip/blog", expected_final: "https://sugarbee.vip/blog", statuses: [301, 308], max_hops: 1}
+  - {id: www_http, url: "http://www.sugarbee.vip/", expected_final: "https://sugarbee.vip/", statuses: [301, 308], max_hops: 2}
+
+# 給 test_get_html_cache_header 用：一筆 = 一個網站頁面，HTML 不應被瀏覽器長期快取
+api_html_cache_cases:
+  - {id: home, path: /}
+  - {id: blog, path: /blog}
+  - {id: login, path: /login}
+
+# 給 test_get_static_asset_cache_headers 用：一筆 = 一個頁面，抽查它引用的 /_next/static 檔案快取設定
+#   min_max_age：至少快取幾秒（31536000 = 一年）；sample：抽查幾個檔案
+api_static_cache_cases:
+  - {id: home_assets, path: /, min_max_age: 31536000, sample: 8}

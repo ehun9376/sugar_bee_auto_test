@@ -46,3 +46,14 @@ class CommonOperator(BaseOperator):
 
     def get_horizontal_overflow(self) -> dict:
         return self.driver.get_horizontal_overflow()
+
+    def scroll_through_page(self, steps: int, step_px: int) -> None:
+        """分段往下捲，讓延遲載入的圖片開始載入"""
+        for _ in range(steps):
+            self.driver.scroll_by(step_px)
+
+    def get_broken_images(self) -> list[str]:
+        return self.driver.get_broken_images()
+
+    def get_unnamed_controls(self) -> list[str]:
+        return self.driver.get_unnamed_controls()

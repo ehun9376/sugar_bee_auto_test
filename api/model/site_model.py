@@ -37,3 +37,16 @@ class PageSeo(BaseModel):
     jsonld_types: list[str]
     jsonld_errors: int
     date_published: str | None = None
+
+
+class RedirectHop(BaseModel):
+    url: str
+    status: int
+    location: str | None
+
+
+class CacheHeader(BaseModel):
+    url: str
+    status: int
+    cache_control: str
+    directives: dict[str, str]

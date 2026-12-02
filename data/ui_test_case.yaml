@@ -776,3 +776,29 @@ ui_article_date_cases:
     path: /blog/latest
     article_pattern: "https://sugarbee\\.vip/blog/(?!latest$|featured$)[^/]+"
     timezone: Asia/Taipei
+
+# 給 test_open_public_page_without_broken_images 用：一筆 = 一個公開頁，捲到底後畫面上的圖片都應載入成功
+#（會員頁的圖片多為其他會員上傳的照片，會隨機出現破圖，不列入）
+ui_public_image_cases:
+  - {id: home, path: /, scroll_steps: 10, step_px: 1500}
+  - {id: blog, path: /blog, scroll_steps: 10, step_px: 1500}
+  - {id: for_men, path: /for-men, scroll_steps: 6, step_px: 1500}
+  - {id: for_women, path: /for-women, scroll_steps: 6, step_px: 1500}
+  - {id: about, path: /about, scroll_steps: 6, step_px: 1500}
+  - {id: login, path: /login, scroll_steps: 2, step_px: 1500}
+
+# 給 test_open_public_page_with_named_controls / test_open_member_page_with_named_controls 用：
+# 一筆 = 一頁，沒有名稱（文字、aria-label、title、img alt）的按鈕與連結數量
+#   known_unnamed：目前已知的數量（公開頁的 1 個是手機側邊選單的關閉按鈕）；變多會失敗、變少會提醒更新
+#   注意：右上角通知鈴鐺是可點擊的 div（不是 button），這項檢查抓不到，已另外回報
+ui_public_control_name_cases:
+  - {id: home, path: /, known_unnamed: 1}
+  - {id: blog, path: /blog, known_unnamed: 1}
+  - {id: for_men, path: /for-men, known_unnamed: 1}
+  - {id: login, path: /login, known_unnamed: 1}
+ui_member_control_name_cases:
+  - {id: home, path: /app/home, known_unnamed: 0}
+  - {id: match, path: /app/match, known_unnamed: 0}
+  - {id: honey, path: /app/honey, known_unnamed: 0}
+  - {id: wishes, path: /app/wishes, known_unnamed: 0}
+  - {id: likes_sent, path: /app/likes-sent, known_unnamed: 0}

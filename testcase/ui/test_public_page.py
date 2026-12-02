@@ -108,3 +108,21 @@ def test_open_public_page_in_english(english_public_language, public_i18n_servic
 @allure.severity(allure.severity_level.NORMAL)
 def test_open_page_article_dates(article_publish_dates, public_page_service, path, article_pattern, timezone):
     public_page_service.open_page_article_dates_and_verify(path, article_publish_dates)
+
+
+@allure.feature("Sugarbee UI Test")
+@allure.story("前端品質")
+@allure.title("公開頁圖片沒有破圖")
+@allure.description("開啟公開頁並分段捲到底（觸發延遲載入），確認畫面上的圖片都載入成功")
+@allure.severity(allure.severity_level.NORMAL)
+def test_open_public_page_without_broken_images(frontend_health_service, path, scroll_steps, step_px):
+    frontend_health_service.open_page_without_broken_images_and_verify(path, scroll_steps, step_px)
+
+
+@allure.feature("Sugarbee UI Test")
+@allure.story("無障礙")
+@allure.title("公開頁圖示按鈕都有名稱")
+@allure.description("檢查看得到的按鈕與連結都有可讀名稱（文字、aria-label、title、img alt），已知缺少的數量列在 yaml")
+@allure.severity(allure.severity_level.MINOR)
+def test_open_public_page_with_named_controls(frontend_health_service, path, known_unnamed):
+    frontend_health_service.open_page_with_named_controls_and_verify(path, known_unnamed)

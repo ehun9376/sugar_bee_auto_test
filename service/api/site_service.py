@@ -139,3 +139,39 @@ class SiteApiService:
             local = datetime.fromisoformat(p.date_published.replace("Z", "+00:00")).astimezone(ZoneInfo(timezone))
             dates[urlparse(p.url).path] = f"{local.year}年{local.month}月{local.day}日"
         return dates
+
+    @allure.step("API {url} 應以永久轉址（{statuses}）在 {max_hops} 次內轉到 {expected_final}")
+    def follow_redirect_and_verify(self, url: str, expected_final: str, statuses: list[int], max_hops: int) -> int:
+        """回傳轉址次數"""
+        hops = self.site.get_redirect_chain(url, max_hops)
+        redirects = hops[:-1]
+        assert redirects, f"{url} 沒有轉址（狀態碼 {hops[-1].status}）"
+        bad = [f"{h.url} → {h.status}" for h in redirects if h.status not in statuses]
+        assert not bad, f"轉址應為永久轉址 {statuses}：{bad}"
+        final = hops[-1]
+        assert final.status == 200, f"轉址鏈最後應回 200，實際 {final.url} → {final.status}"
+        assert final.url == expected_final, f"{url} 最終應到 {expected_final}，實際到 {final.url}"
+        return len(redirects)
+
+    @allure.step("API 網站頁面 {path} 的 HTML 不應被瀏覽器長期快取（max-age=0 或 no-cache / no-store）")
+    def get_html_cache_header_and_verify(self, base_url: str, path: str) -> str:
+        header = self.site.get_cache_header(base_url.rstrip("/") + path)
+        assert header.status == 200, f"{path} 狀態碼應為 200，實際 {header.status}"
+        d = header.directives
+        ok = d.get("max-age") == "0" or "no-cache" in d or "no-store" in d
+        assert ok, f"{path} 的 HTML 會被瀏覽器快取，部署後使用者可能看到舊版：Cache-Control = {header.cache_control!r}"
+        return header.cache_control
+
+    @allure.step("API {path} 引用的靜態檔應長期快取（immutable、max-age ≥ {min_max_age}）")
+    def get_static_asset_cache_headers_and_verify(self, path: str, min_max_age: int, sample: int) -> int:
+        """回傳檢查的檔案數"""
+        urls = self.site.get_static_asset_urls(path, sample)
+        assert urls, f"{path} 沒有引用任何 /_next/static 檔案"
+        problems = []
+        for url in urls:
+            h = self.site.get_cache_header(url)
+            max_age = int(h.directives.get("max-age") or 0)
+            if h.status != 200 or "immutable" not in h.directives or max_age < min_max_age:
+                problems.append(f"{url.rsplit('/', 1)[-1]}：{h.status} {h.cache_control!r}")
+        assert not problems, f"靜態檔快取設定不足：{problems[:5]}"
+        return len(urls)
