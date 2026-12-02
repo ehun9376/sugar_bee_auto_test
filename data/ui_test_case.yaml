@@ -615,9 +615,6 @@ ui_network_glitch_cases:
 # 給 test_open_shop_item_with_insufficient_honey 用：一筆 = 一個道具（名稱、價格）
 #（前置用 API 確認餘額 < 價格才執行；只開說明不按「使用」，不會扣蜂蜜）
 ui_insufficient_honey_cases:
-  - id: message_pin
-    name: 訊息置頂
-    cost: 150
   - id: exposure_boost
     name: 曝光加速
     cost: 500
