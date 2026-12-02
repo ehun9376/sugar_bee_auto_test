@@ -51,3 +51,13 @@ def test_edit_daily_answer(today_my_answer, daily_question_service, daily_questi
                            answers, visibility_label, visibility_note):
     daily_question_service.edit_daily_answer_and_verify(daily_question_path, today_my_answer, answers,
                                                         visibility_label, visibility_note)
+
+
+
+@allure.feature("Sugarbee UI Test")
+@allure.story("每日一問")
+@allure.title("每日一問回答字數上限")
+@allure.description("在回答輸入框逐字輸入超過上限的字數，確認停在上限且字數顯示正確（已回答時進入修改模式後按取消，全程不送出、不儲存）")
+@allure.severity(allure.severity_level.MINOR)
+def test_type_daily_answer_over_limit(daily_question_service, daily_question_path, max_len, over_by):
+    daily_question_service.type_daily_answer_over_limit_and_verify(daily_question_path, max_len, over_by)

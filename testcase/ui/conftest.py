@@ -115,7 +115,20 @@ def build_public_image_params():
 def build_public_control_name_params():
     return [pytest.param(c["path"], c["known_unnamed"], id=c["id"]) for c in _ui_cases()["ui_public_control_name_cases"]]
 
+def build_public_web_vitals_params():
+    return [pytest.param(c["path"], c["width"], c["height"], c["max_cls"], c["max_lcp_ms"], id=c["id"],
+                         marks=[pytest.mark.xfail(reason=c["known_issue"], strict=True)] if c.get("known_issue") else [])
+            for c in _ui_cases()["ui_public_web_vitals_cases"]]
+
+
+def build_login_enter_params():
+    return [pytest.param(c["email"], c["password"], c["expected_message"], id=c["id"],
+                         marks=[pytest.mark.xfail(reason=c["known_issue"], strict=True)] if c.get("known_issue") else [])
+            for c in _ui_cases()["ui_login_enter_cases"]]
+
 PARAMS = {
+    "test_open_public_page_within_web_vitals": ("path,width,height,max_cls,max_lcp_ms", build_public_web_vitals_params()),
+    "test_submit_login_by_enter": ("email,password,expected_message", build_login_enter_params()),
     "test_open_public_page_without_broken_images": ("path,scroll_steps,step_px", build_public_image_params()),
     "test_open_public_page_with_named_controls": ("path,known_unnamed", build_public_control_name_params()),
     "test_open_page_article_dates": ("path,article_pattern,timezone", build_article_date_params()),

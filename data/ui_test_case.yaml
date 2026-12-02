@@ -802,3 +802,36 @@ ui_member_control_name_cases:
   - {id: honey, path: /app/honey, known_unnamed: 0}
   - {id: wishes, path: /app/wishes, known_unnamed: 0}
   - {id: likes_sent, path: /app/likes-sent, known_unnamed: 0}
+
+# 給 test_open_public_page_within_web_vitals / test_open_member_page_within_web_vitals 用：
+# 一筆 = 一頁在某個寬度下的 Core Web Vitals 門檻
+#   max_cls：版面跳動上限（Google「良好」為 0.1）；max_lcp_ms：最大內容出現時間上限（「良好」2500、「差」4000）
+#   會員頁要等 API，LCP 放寬到 4000；known_issue 為已知問題（xfail）
+ui_public_web_vitals_cases:
+  - {id: home_desktop, path: /, width: 1280, height: 800, max_cls: 0.1, max_lcp_ms: 2500}
+  - {id: home_mobile, path: /, width: 390, height: 844, max_cls: 0.1, max_lcp_ms: 2500}
+  - {id: blog_desktop, path: /blog, width: 1280, height: 800, max_cls: 0.1, max_lcp_ms: 2500}
+  - {id: login_mobile, path: /login, width: 390, height: 844, max_cls: 0.1, max_lcp_ms: 2500}
+  - {id: for_men_mobile, path: /for-men, width: 390, height: 844, max_cls: 0.1, max_lcp_ms: 2500}
+ui_member_web_vitals_cases:
+  - {id: home_desktop, path: /app/home, width: 1280, height: 800, max_cls: 0.1, max_lcp_ms: 4000, known_issue: "會員首頁候選人區塊在 API 回來後整塊跳動，桌機 CLS 約 0.17~0.6（「差」的門檻是 0.25），LCP 約 3.9 秒"}
+  - {id: home_mobile, path: /app/home, width: 390, height: 844, max_cls: 0.1, max_lcp_ms: 4000, known_issue: "會員首頁候選人區塊在 API 回來後整塊跳動，手機 CLS 約 0.7~0.9（「差」的門檻是 0.25）"}
+  - {id: match_mobile, path: /app/match, width: 390, height: 844, max_cls: 0.1, max_lcp_ms: 4000}
+  - {id: honey_mobile, path: /app/honey, width: 390, height: 844, max_cls: 0.1, max_lcp_ms: 4000}
+  - {id: chat_desktop, path: /app/chat, width: 1280, height: 800, max_cls: 0.1, max_lcp_ms: 4000}
+
+# 給 test_submit_login_by_enter 用：一筆 = 在密碼欄按 Enter 送出的錯誤帳密（已知問題：按 Enter 不會送出）
+ui_login_enter_cases:
+  - id: not_registered_email
+    email: test_not_exist_autotest@example.com
+    password: wrong-password-123
+    expected_message: 此信箱未註冊
+    known_issue: "登入頁在密碼欄按 Enter 不會送出（沒有發出登入請求），只能用滑鼠點「登入」"
+
+# 給 test_type_daily_answer_over_limit 用：一筆 = 回答字數上限與超出的字數（只輸入，不送出 / 不儲存）
+ui_daily_answer_limit_cases:
+  - {id: over_by_one, max_len: 100, over_by: 1}
+
+# 給 test_logout_in_one_tab 用：一筆 = 另一個分頁開啟的會員頁
+ui_multi_tab_logout_cases:
+  - {id: match_tab, other_tab_path: /app/match}

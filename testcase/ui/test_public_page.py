@@ -126,3 +126,12 @@ def test_open_public_page_without_broken_images(frontend_health_service, path, s
 @allure.severity(allure.severity_level.MINOR)
 def test_open_public_page_with_named_controls(frontend_health_service, path, known_unnamed):
     frontend_health_service.open_page_with_named_controls_and_verify(path, known_unnamed)
+
+
+@allure.feature("Sugarbee UI Test")
+@allure.story("效能")
+@allure.title("公開頁 Core Web Vitals")
+@allure.description("以桌機 / 手機寬度開啟公開頁，確認版面跳動（CLS）與最大內容出現時間（LCP）在 Google「良好」範圍")
+@allure.severity(allure.severity_level.NORMAL)
+def test_open_public_page_within_web_vitals(frontend_health_service, path, width, height, max_cls, max_lcp_ms):
+    frontend_health_service.open_page_within_web_vitals_and_verify(path, width, height, max_cls, max_lcp_ms)

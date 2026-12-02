@@ -53,3 +53,15 @@ def test_open_honey_from_floating_button(member_header_service, member_home_path
 @allure.severity(allure.severity_level.CRITICAL)
 def test_go_back_after_logout(fresh_member_session, member_header_service, member_home_path, login_path):
     member_header_service.go_back_after_logout_and_verify(member_home_path, login_path)
+
+
+
+@allure.feature("Sugarbee UI Test")
+@allure.story("頭像選單")
+@allure.title("多分頁：一個分頁登出，另一個分頁也失去登入")
+@allure.description("前置另外用 API 登入取得新 token，並在同一個瀏覽器開第二個分頁；在分頁 A 登出後，"
+                    "分頁 B 的下一個動作應被導回登入頁（分頁 B 不會即時同步登出，已回報）")
+@allure.severity(allure.severity_level.CRITICAL)
+def test_logout_in_one_tab(fresh_member_session, second_tab, member_header_service, member_home_path, login_path,
+                           other_tab_path):
+    member_header_service.logout_in_one_tab_and_verify_other_tab(member_home_path, login_path, other_tab_path, second_tab)

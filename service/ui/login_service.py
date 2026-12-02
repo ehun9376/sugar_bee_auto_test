@@ -81,6 +81,31 @@ class LoginService:
         message = self.common.get_alert_dialog_message()
         assert message == expected_message, f"提示應為「{expected_message}」，實際為「{message}」"
 
+    @allure.step("UI 在登入頁只用 Tab 鍵移動，焦點應依序到 信箱 → 密碼 → 忘記密碼 → 登入")
+    def navigate_login_form_by_keyboard_and_verify(self, login_path: str) -> None:
+        self.login.open(login_path)
+        self._verify_login_page_opened()
+        self.login.focus_email()
+        assert self.login.is_email_focused(), "點信箱欄位後焦點不在信箱"
+        self.login.press_key("Tab")
+        assert self.login.is_password_focused(), "從信箱按 Tab 應到密碼欄位"
+        self.login.press_key("Tab")
+        assert self.login.is_forgot_password_focused(), "從密碼按 Tab 應到「忘記密碼?」"
+        self.login.press_key("Tab")
+        assert self.login.is_submit_focused(), "再按 Tab 應到「登入」按鈕"
+
+    @allure.step("UI 在密碼欄按 Enter 應送出登入（以錯誤帳密 {email}，應提示「{expected_message}」）")
+    def submit_login_by_enter_and_verify(self, login_path: str, email: str, password: str,
+                                         expected_message: str) -> None:
+        self.login.open(login_path)
+        self._verify_login_page_opened()
+        self.login.input_email(email)
+        self.login.input_password(password)
+        self.login.press_key("Enter")
+        assert self.common.is_alert_dialog_visible(), "在密碼欄按 Enter 沒有送出登入（沒有出現提示）"
+        message = self.common.get_alert_dialog_message()
+        assert message == expected_message, f"提示應為「{expected_message}」，實際為「{message}」"
+
     def _verify_login_page_opened(self) -> None:
         assert self.login.is_heading_visible(), "登入頁標題沒有出現"
         assert self.login.is_email_input_visible(), "電子信箱欄位沒有出現"

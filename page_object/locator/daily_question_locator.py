@@ -14,6 +14,7 @@ class DailyQuestionLocator:
     MATCH_ONLY_BUTTON = CoreLocator("「配對限定」按鈕", '//main//button[normalize-space()="配對限定"]')
     EDIT_BUTTON = CoreLocator("「修改」按鈕", '//main//button[normalize-space()="修改"]')
     SAVE_EDIT_BUTTON = CoreLocator("「儲存修改」按鈕", '//main//button[normalize-space()="儲存修改"]')
+    CANCEL_EDIT_BUTTON = CoreLocator("「取消」修改", '//main//button[normalize-space()="取消"]')
     ANSWERED_BADGE = CoreLocator("「已回答」標記", '//main//span[normalize-space()="已回答"]')
 
     @staticmethod

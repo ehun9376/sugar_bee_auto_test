@@ -57,3 +57,17 @@ class FrontendHealthService:
         assert len(unnamed) == known_unnamed, \
             f"{path} 沒有名稱的按鈕 / 連結已減少為 {len(unnamed)} 個，請更新 yaml 的 known_unnamed（原本 {known_unnamed}）"
         return unnamed
+
+    @allure.step("UI 以 {width}x{height} 開啟 {path}，CLS 應 ≤ {max_cls}、LCP 應 ≤ {max_lcp_ms} ms")
+    def open_page_within_web_vitals_and_verify(self, path: str, width: int, height: int, max_cls: float,
+                                               max_lcp_ms: int) -> dict:
+        """回傳 {cls, lcp}"""
+        self.common.set_viewport(width, height)
+        self.common.observe_web_vitals()
+        self.common.open(path)
+        self.common.wait_for_page_idle()  # 會員頁的版面跳動常在 API 回來後（載入後 3~4 秒）才發生
+        vitals = self.common.get_web_vitals()
+        assert vitals, f"{path} 取不到 Web Vitals"
+        assert vitals["cls"] <= max_cls, f"{path}（{width}px）版面跳動 CLS {vitals['cls']:.3f} 超過 {max_cls}"
+        assert vitals["lcp"] <= max_lcp_ms, f"{path}（{width}px）LCP {vitals['lcp']:.0f} ms 超過 {max_lcp_ms} ms"
+        return vitals

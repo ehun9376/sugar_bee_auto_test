@@ -10,6 +10,7 @@ from common.data_util import unique_name
 from api.model.user_model import LoginRequest
 from common.file_reader import ROOT_DIR, read_yaml
 from page_object.locator.common_locator import StorageKey
+from page_object.playwright_driver.playwright_driver import PlaywrightDriver
 from service.api.coupon_service import CouponApiService
 from service.api.match_service import MatchApiService
 from service.api.daily_question_service import DailyQuestionApiService
@@ -258,7 +259,23 @@ def build_infinite_scroll_params():
 def build_member_control_name_params():
     return [pytest.param(c["path"], c["known_unnamed"], id=c["id"]) for c in _ui_cases()["ui_member_control_name_cases"]]
 
+def build_member_web_vitals_params():
+    return [pytest.param(c["path"], c["width"], c["height"], c["max_cls"], c["max_lcp_ms"], id=c["id"],
+                         marks=[pytest.mark.xfail(reason=c["known_issue"], strict=True)] if c.get("known_issue") else [])
+            for c in _ui_cases()["ui_member_web_vitals_cases"]]
+
+
+def build_daily_answer_limit_params():
+    return [pytest.param(c["max_len"], c["over_by"], id=c["id"]) for c in _ui_cases()["ui_daily_answer_limit_cases"]]
+
+
+def build_multi_tab_logout_params():
+    return [pytest.param(c["other_tab_path"], id=c["id"]) for c in _ui_cases()["ui_multi_tab_logout_cases"]]
+
 PARAMS = {
+    "test_open_member_page_within_web_vitals": ("path,width,height,max_cls,max_lcp_ms", build_member_web_vitals_params()),
+    "test_type_daily_answer_over_limit": ("max_len,over_by", build_daily_answer_limit_params()),
+    "test_logout_in_one_tab": ("other_tab_path", build_multi_tab_logout_params()),
     "test_open_member_page_with_named_controls": ("path,known_unnamed", build_member_control_name_params()),
     "test_open_member_page_without_horizontal_scroll": ("path,width,height", build_member_mobile_layout_params()),
     "test_scroll_home_candidates": ("scroll_times,scroll_px,min_new_cards", build_infinite_scroll_params()),
@@ -703,6 +720,14 @@ def english_language(driver):
     """在網站程式執行前把會員區語言設為英文（會員區用 localStorage 的 sugarbee-lang）"""
     driver.set_local_storage_before_load({StorageKey.MEMBER_LANG: "en"})
     yield
+
+
+@pytest.fixture
+def second_tab(page):
+    """同一個瀏覽器（共用 localStorage）的第二個分頁"""
+    other = page.context.new_page()
+    yield PlaywrightDriver(other)
+    other.close()
 
 
 @pytest.fixture

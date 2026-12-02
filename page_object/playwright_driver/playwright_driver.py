@@ -54,6 +54,21 @@ class PlaywrightDriver:
         values = elements.evaluate_all(f"els => els.map(e => e.getAttribute({name!r}))")
         return [v.strip() for v in values if v]
 
+    def type_text(self, loc: CoreLocator, text: str, delay_ms: int = 5) -> None:
+        """一個字一個字輸入（模擬使用者打字，會觸發前端的長度限制）"""
+        logger.info("逐字輸入 %s（%s 字）", loc.name, len(text))
+        self.find(loc).press_sequentially(text, delay=delay_ms, timeout=self.timeout * 3)
+
+    def get_input_value(self, loc: CoreLocator) -> str:
+        return self.find(loc).input_value(timeout=self.timeout)
+
+    def press_key(self, key: str) -> None:
+        logger.info("按鍵 %s", key)
+        self.page.keyboard.press(key)
+
+    def is_focused(self, loc: CoreLocator) -> bool:
+        return self.find(loc).evaluate("e => e === document.activeElement")
+
     def get_text(self, loc: CoreLocator) -> str:
         return self.find(loc).inner_text(timeout=self.timeout).strip()
 
@@ -212,6 +227,18 @@ class PlaywrightDriver:
         })();
         """ % json.dumps(values, ensure_ascii=False)
         self.add_init_script(script)
+
+    # ---- Core Web Vitals ----
+    def observe_web_vitals(self) -> None:
+        """在頁面載入前開始記錄 CLS（版面跳動）與 LCP（最大內容出現時間）"""
+        self.add_init_script("""(() => { window.__autotestVitals = {cls: 0, lcp: 0};
+            new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__autotestVitals.cls += e.value; })
+                .observe({type: 'layout-shift', buffered: true});
+            new PerformanceObserver(l => { const es = l.getEntries(); window.__autotestVitals.lcp = es[es.length - 1].startTime; })
+                .observe({type: 'largest-contentful-paint', buffered: true}); })();""")
+
+    def get_web_vitals(self) -> dict:
+        return self.page.evaluate("() => window.__autotestVitals || {}")
 
     # ---- 前端錯誤收集 ----
     def start_error_capture(self) -> list[str]:

@@ -72,6 +72,7 @@ SERIAL_GROUPS = {
     "test_submit_daily_answer": "honey_balance",
     "test_edit_daily_answer": "honey_balance",
     "test_type_daily_answer_without_submit": "honey_balance",
+    "test_type_daily_answer_over_limit": "honey_balance",
     "test_get_honey_ledger_consistent": "honey_balance",
     "test_open_honey_page": "honey_balance",
     "test_open_honey_transactions": "honey_balance",

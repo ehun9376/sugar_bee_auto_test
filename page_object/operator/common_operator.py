@@ -57,3 +57,9 @@ class CommonOperator(BaseOperator):
 
     def get_unnamed_controls(self) -> list[str]:
         return self.driver.get_unnamed_controls()
+
+    def observe_web_vitals(self) -> None:
+        self.driver.observe_web_vitals()
+
+    def get_web_vitals(self) -> dict:
+        return self.driver.get_web_vitals()

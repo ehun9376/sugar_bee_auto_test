@@ -1,6 +1,7 @@
 import allure
 
 from page_object.operator.member_header_operator import MemberHeaderOperator
+from page_object.operator.match_operator import MatchOperator
 from page_object.operator.member_home_operator import MemberHomeOperator
 from page_object.playwright_driver.playwright_driver import PlaywrightDriver
 
@@ -60,3 +61,14 @@ class MemberHeaderService:
         assert self.header.is_url_match(f"{login_path}(\\?|$)", timeout=20_000), \
             f"登出後按上一頁應停在 / 導回登入頁，目前網址 {self.header.get_current_url()}"
         assert not self.header.get_user_token(), "登出後按上一頁，userToken 不應出現"
+
+    @allure.step("UI 在分頁 A 登出後，分頁 B 的下一個動作應被導回登入頁")
+    def logout_in_one_tab_and_verify_other_tab(self, member_home_path: str, login_path: str, match_path: str,
+                                               other_tab: PlaywrightDriver) -> None:
+        other = MatchOperator(other_tab)
+        other.open(match_path)
+        assert other.is_tab_visible("我喜歡的"), "分頁 B 沒有開啟配對頁"
+        self.logout_from_avatar_menu_and_verify(member_home_path, login_path)
+        other.click_tab("我喜歡的")
+        assert other.is_url_match(f"{login_path}(\\?|$)", timeout=20_000), \
+            f"分頁 A 已登出，分頁 B 的下一個動作應被導回登入頁，目前網址 {other.get_current_url()}"

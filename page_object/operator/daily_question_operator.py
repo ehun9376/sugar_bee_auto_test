@@ -52,3 +52,15 @@ class DailyQuestionOperator(BaseOperator):
 
     def is_submit_disabled(self) -> bool:
         return self.driver.is_visible(DailyQuestionLocator.SUBMIT_DISABLED)
+
+    def type_answer(self, text: str) -> None:
+        self.driver.type_text(DailyQuestionLocator.ANSWER_INPUT, text)
+
+    def get_answer_value(self) -> str:
+        return self.driver.get_input_value(DailyQuestionLocator.ANSWER_INPUT)
+
+    def is_edit_button_present(self) -> bool:
+        return self.driver.is_visible(DailyQuestionLocator.EDIT_BUTTON, timeout=3_000)
+
+    def click_cancel_edit(self) -> None:
+        self.driver.click(DailyQuestionLocator.CANCEL_EDIT_BUTTON)

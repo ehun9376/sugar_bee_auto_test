@@ -9,6 +9,24 @@ class LoginOperator(BaseOperator):
     def input_password(self, password: str) -> None:
         self.driver.fill(LoginLocator.PASSWORD_INPUT, password, secret=True)
 
+    def focus_email(self) -> None:
+        self.driver.click(LoginLocator.EMAIL_INPUT)
+
+    def press_key(self, key: str) -> None:
+        self.driver.press_key(key)
+
+    def is_email_focused(self) -> bool:
+        return self.driver.is_focused(LoginLocator.EMAIL_INPUT)
+
+    def is_password_focused(self) -> bool:
+        return self.driver.is_focused(LoginLocator.PASSWORD_INPUT)
+
+    def is_forgot_password_focused(self) -> bool:
+        return self.driver.is_focused(LoginLocator.FORGOT_PASSWORD_BUTTON)
+
+    def is_submit_focused(self) -> bool:
+        return self.driver.is_focused(LoginLocator.SUBMIT_BUTTON)
+
     def click_submit(self) -> None:
         self.driver.click(LoginLocator.SUBMIT_BUTTON)
 

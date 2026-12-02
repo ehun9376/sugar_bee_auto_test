@@ -70,3 +70,22 @@ class DailyQuestionService:
         q = item.question
         assert self.dq.is_question_visible(q.content), f"沒有顯示題目「{q.content}」"
         assert self.dq.is_category_visible(q.category), f"沒有顯示分類「{q.category}」"
+
+    @allure.step("UI 在每日一問逐字輸入 {max_len} + {over_by} 個字，應停在 {max_len} 字（不送出）")
+    def type_daily_answer_over_limit_and_verify(self, daily_question_path: str, max_len: int, over_by: int) -> int:
+        """回傳輸入框最後的字數；已回答時進入修改模式，測完按「取消」不儲存"""
+        self.dq.open(daily_question_path)
+        editing = self.dq.is_edit_button_present()
+        if editing:
+            self.dq.click_edit()
+        assert self.dq.is_answer_input_visible(), "沒有回答輸入框"
+        self.dq.input_answer("")
+        self.dq.type_answer("測" * (max_len + over_by))
+        length = len(self.dq.get_answer_value())
+        assert length == max_len, f"逐字輸入 {max_len + over_by} 字後應停在 {max_len} 字，實際 {length} 字"
+        assert self.dq.is_answer_counter_showing(f"{max_len} / {max_len}"), f"字數應顯示 {max_len} / {max_len}"
+        if editing:
+            self.dq.click_cancel_edit()
+        else:
+            self.dq.input_answer("")
+        return length

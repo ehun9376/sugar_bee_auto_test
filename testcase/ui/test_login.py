@@ -64,3 +64,22 @@ def test_request_password_reset_with_invalid_email(login_service, login_path, fo
 @allure.severity(allure.severity_level.NORMAL)
 def test_login_after_deep_link(account_login_lock, login_service, login_path, member_account, member_path):
     login_service.login_after_deep_link_and_verify(member_path, login_path, member_account)
+
+
+
+@allure.feature("Sugarbee UI Test")
+@allure.story("無障礙")
+@allure.title("登入表單可用鍵盤操作")
+@allure.description("在登入頁只用 Tab 鍵移動，確認焦點依序到 信箱 → 密碼 → 忘記密碼 → 登入")
+@allure.severity(allure.severity_level.NORMAL)
+def test_navigate_login_form_by_keyboard(login_service, login_path):
+    login_service.navigate_login_form_by_keyboard_and_verify(login_path)
+
+
+@allure.feature("Sugarbee UI Test")
+@allure.story("無障礙")
+@allure.title("在密碼欄按 Enter 送出登入")
+@allure.description("輸入錯誤帳密後在密碼欄按 Enter，應送出登入並跳出提示（已知問題：按 Enter 不會送出，標為 xfail）")
+@allure.severity(allure.severity_level.NORMAL)
+def test_submit_login_by_enter(login_service, login_path, email, password, expected_message):
+    login_service.submit_login_by_enter_and_verify(login_path, email, password, expected_message)
