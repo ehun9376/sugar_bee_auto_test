@@ -835,3 +835,13 @@ ui_daily_answer_limit_cases:
 # 給 test_logout_in_one_tab 用：一筆 = 另一個分頁開啟的會員頁
 ui_multi_tab_logout_cases:
   - {id: match_tab, other_tab_path: /app/match}
+
+# 給 test_save_too_long_nickname 用：一筆 = 在 UI 輸入超過上限的暱稱後儲存（後端會拒絕，資料不會改；仍以 API 備份還原保險）
+#   forbidden_fragments：錯誤提示中不應出現的文字（後端英文驗證訊息）；known_issue：已知問題（xfail）
+ui_nickname_too_long_cases:
+  - {id: rejected, length: 51, expected_title: 更新失敗, forbidden_fragments: []}
+  - id: localized_message
+    length: 51
+    expected_title: 更新失敗
+    forbidden_fragments: [length must be]
+    known_issue: "暱稱超過 50 字時，錯誤提示直接顯示後端英文訊息 \"name\" length must be less than or equal to 50 characters long"

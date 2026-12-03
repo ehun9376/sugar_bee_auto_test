@@ -150,3 +150,22 @@ api_html_cache_cases:
 #   min_max_age：至少快取幾秒（31536000 = 一年）；sample：抽查幾個檔案
 api_static_cache_cases:
   - {id: home_assets, path: /, min_max_age: 31536000, sample: 8}
+
+# 給 test_update_my_profile_field_length 用：一筆 = 用 API 把個人資料某欄位改成指定字數，後端應接受或拒絕
+#   field：name 或 introductionData 的欄位；accepted：是否應被接受；known_issue：已知問題（xfail）
+#   測前用 API 備份、測完整包還原（會短暫出現在個人頁）
+api_profile_length_cases:
+  - {id: name_max, field: name, length: 50, accepted: true, expectation: 接受（上限 50 字）}
+  - {id: name_over, field: name, length: 51, accepted: false, expectation: 拒絕（超過 50 字）}
+  - id: introduction_huge
+    field: introduction
+    length: 100000
+    accepted: false
+    expectation: 拒絕（長度不合理）
+    known_issue: "自我介紹後端沒有長度上限：100,000 字照單全收並存入"
+  - id: ideal_partner_huge
+    field: idealPartnerDescription
+    length: 100000
+    accepted: false
+    expectation: 拒絕（長度不合理）
+    known_issue: "理想對象後端沒有長度上限：100,000 字照單全收並存入"

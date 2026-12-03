@@ -69,7 +69,14 @@ def build_static_cache_params():
     return [pytest.param(c["path"], c["min_max_age"], c["sample"], id=c["id"]) for c in _api_cases()["api_static_cache_cases"]]
 
 
+def build_profile_length_params():
+    return [pytest.param(c["field"], c["length"], c["accepted"], c["expectation"], id=c["id"],
+                         marks=[pytest.mark.xfail(reason=c["known_issue"], strict=True)] if c.get("known_issue") else [])
+            for c in _api_cases()["api_profile_length_cases"]]
+
+
 PARAMS = {
+    "test_update_my_profile_field_length": ("field,length,accepted,expectation", build_profile_length_params()),
     "test_follow_redirect": ("url,expected_final,statuses,max_hops", build_redirect_params()),
     "test_get_html_cache_header": ("path", build_html_cache_params()),
     "test_get_static_asset_cache_headers": ("path,min_max_age,sample", build_static_cache_params()),
@@ -121,3 +128,11 @@ def security_api_service(site_client, rest_client):
 @pytest.fixture
 def my_user_id(user_api_service, member_token):
     return user_api_service.get_my_profile_and_verify(member_token).id
+
+
+@pytest.fixture
+def my_profile_backup(user_api_service, member_token):
+    """前置：用 API 備份個人資料；測完用 API 整包還原並確認一致"""
+    original = user_api_service.get_my_profile_and_verify(member_token)
+    yield original
+    user_api_service.restore_my_profile_and_verify(member_token, original)

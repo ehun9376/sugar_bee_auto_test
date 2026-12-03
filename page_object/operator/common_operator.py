@@ -63,3 +63,6 @@ class CommonOperator(BaseOperator):
 
     def get_web_vitals(self) -> dict:
         return self.driver.get_web_vitals()
+
+    def is_alert_dialog_title_visible(self, text: str) -> bool:
+        return self.driver.is_visible(CommonLocator.alert_dialog_title(text))

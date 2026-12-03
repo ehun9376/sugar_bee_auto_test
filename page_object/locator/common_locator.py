@@ -7,6 +7,12 @@ class CommonLocator:
     THEME_TOGGLE_BUTTON = CoreLocator("深色模式切換按鈕", '//button[@title="切換深色模式"]', visible_only=True)
     # 錯誤 / 提示用的 MUI 對話框
     ALERT_DIALOG_MESSAGE = CoreLocator("提示對話框訊息", '//div[@role="dialog"]//p[contains(@class,"alert-dialog-content")]', visible_only=True)
+    @staticmethod
+    def alert_dialog_title(text: str) -> CoreLocator:
+        """提示對話框的標題（例如「更新失敗」），和內文（ALERT_DIALOG_MESSAGE）是不同元素"""
+        return CoreLocator(f"提示對話框標題「{text}」",
+                           f'//div[@role="dialog"]//*[not(*) and normalize-space()="{text}"]', visible_only=True)
+
     ALERT_DIALOG_CONFIRM_BUTTON = CoreLocator("提示對話框確認按鈕", '//div[@role="dialog"]//button[contains(@class,"alert-dialog-btn")]', visible_only=True)
 
 

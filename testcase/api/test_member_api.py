@@ -37,3 +37,16 @@ def test_get_interaction_quota_consistent(honey_api_service, member_token):
 @allure.severity(allure.severity_level.NORMAL)
 def test_login_again_without_duplicate_reward(daily_login_claimed, user_api_service, member_account):
     user_api_service.login_again_without_duplicate_reward_and_verify(member_account)
+
+
+
+@allure.feature("Sugarbee API Test")
+@allure.story("輸入驗證")
+@allure.title("個人資料欄位長度限制")
+@allure.description("前置用 API 備份個人資料；把暱稱 / 自我介紹 / 理想對象改成指定字數，確認後端依規則接受或拒絕，"
+                    "測完整包還原（自我介紹與理想對象目前沒有上限，標為 xfail）")
+@allure.severity(allure.severity_level.NORMAL)
+def test_update_my_profile_field_length(my_profile_backup, user_api_service, member_token, field, length, accepted,
+                                        expectation):
+    user_api_service.update_my_profile_field_length_and_verify(member_token, my_profile_backup, field, length, accepted,
+                                                              expectation)

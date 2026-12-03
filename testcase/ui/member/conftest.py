@@ -272,7 +272,14 @@ def build_daily_answer_limit_params():
 def build_multi_tab_logout_params():
     return [pytest.param(c["other_tab_path"], id=c["id"]) for c in _ui_cases()["ui_multi_tab_logout_cases"]]
 
+def build_nickname_too_long_params():
+    return [pytest.param(c["length"], c["expected_title"], c["forbidden_fragments"], id=c["id"],
+                         marks=[pytest.mark.xfail(reason=c["known_issue"], strict=True)] if c.get("known_issue") else [])
+            for c in _ui_cases()["ui_nickname_too_long_cases"]]
+
+
 PARAMS = {
+    "test_save_too_long_nickname": ("length,expected_title,forbidden_fragments", build_nickname_too_long_params()),
     "test_open_member_page_within_web_vitals": ("path,width,height,max_cls,max_lcp_ms", build_member_web_vitals_params()),
     "test_type_daily_answer_over_limit": ("max_len,over_by", build_daily_answer_limit_params()),
     "test_logout_in_one_tab": ("other_tab_path", build_multi_tab_logout_params()),

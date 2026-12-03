@@ -1,6 +1,7 @@
 import allure
 
 from api.model.user_model import UserProfile
+from page_object.operator.common_operator import CommonOperator
 from page_object.operator.member_home_operator import MemberHomeOperator
 from page_object.operator.member_nav_operator import MemberNavOperator
 from page_object.operator.profile_operator import ProfileOperator
@@ -12,6 +13,7 @@ from page_object.playwright_driver.playwright_driver import PlaywrightDriver
 class ProfileService:
     def __init__(self, driver: PlaywrightDriver):
         self.home = MemberHomeOperator(driver)
+        self.common = CommonOperator(driver)
         self.nav = MemberNavOperator(driver)
         self.profile = ProfileOperator(driver)
         self.setting_intro = SettingIntroOperator(driver)
@@ -56,3 +58,19 @@ class ProfileService:
             f"儲存後沒有導回個人頁，目前網址 {self.profile.get_current_url()}"
         assert self.profile.is_appearance_item_visible(f"身高:{new_height} cm"), f"個人頁沒有顯示「身高:{new_height} cm」"
         return new_height
+
+    @allure.step("UI 把暱稱改成 {length} 字並儲存，應跳出「{expected_title}」、停在原頁（訊息不應含 {forbidden_fragments}）")
+    def save_too_long_nickname_and_verify(self, setting_intro_path: str, length: int, expected_title: str,
+                                          forbidden_fragments: list[str]) -> str:
+        """回傳錯誤訊息"""
+        self.setting_intro.open(setting_intro_path)
+        assert self.setting_intro.is_introduction_input_visible(), "自我介紹設定頁沒有載入"
+        self.setting_intro.input_nickname(("test_" + "長" * length)[:length])
+        self.setting_intro.click_save()
+        assert self.common.is_alert_dialog_visible(), "暱稱過長儲存後應跳出錯誤提示"
+        assert self.common.is_alert_dialog_title_visible(expected_title), f"錯誤提示標題應為「{expected_title}」"
+        message = self.common.get_alert_dialog_message()
+        assert self.setting_intro.is_url_match(f"{setting_intro_path}(\\?|$)"), "儲存失敗應停在原頁"
+        leaked = [f for f in forbidden_fragments if f in message]
+        assert not leaked, f"錯誤提示直接顯示後端的英文驗證訊息：「{message}」"
+        return message

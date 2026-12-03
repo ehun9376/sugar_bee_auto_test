@@ -62,3 +62,13 @@ class UserOperation:
         if res.status_code != 200:
             return res.status_code, None
         return res.status_code, EmailNotificationPreference.model_validate(res.json())
+
+    def update_me_with_status(self, token: AuthToken, request: UpdateMeRequest) -> tuple[int, str]:
+        """成功或失敗都回傳 (status_code, message)，給驗證錯誤的測試用"""
+        headers = {"Content-Type": "application/json"}
+        res = self.path.put_update_user_me(token.value, headers, request.model_dump(by_alias=True, exclude_none=True))
+        try:
+            message = MessageResponse.model_validate(res.json()).message
+        except ValueError:
+            message = res.text[:200]
+        return res.status_code, message

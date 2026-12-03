@@ -67,6 +67,8 @@ SERIAL_GROUPS = {
     "test_edit_my_introduction": "my_profile",
     "test_edit_my_height": "my_profile",
     "test_my_photo_full_crud_flow": "my_profile",
+    "test_update_my_profile_field_length": "my_profile",
+    "test_save_too_long_nickname": "my_profile",
     # 蜂蜜餘額：轉盤、每日一問會改變餘額，比對餘額的測試要錯開
     "test_spin_daily_free_wheel": "honey_balance",
     "test_submit_daily_answer": "honey_balance",

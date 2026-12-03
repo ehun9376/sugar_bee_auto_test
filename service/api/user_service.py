@@ -111,3 +111,27 @@ class UserApiService:
         assert body.daily_login.already_claimed, "當天已登入過，already_claimed 應為 true"
         assert body.daily_login.honey_added == 0, f"重複登入不應再加蜂蜜，實際加了 {body.daily_login.honey_added}"
         return body.daily_login.already_claimed
+
+    @allure.step("API 把 {field} 改成 {length} 字，後端應{expectation}")
+    def update_my_profile_field_length_and_verify(self, token: AuthToken, original: UserProfile, field: str,
+                                                  length: int, accepted: bool, expectation: str = "") -> int:
+        """field 為 name 或 introductionData 裡的欄位名稱；回傳 status code。
+        accepted=True：應接受且完整存入；accepted=False：應回 400 且資料不變"""
+        value = ("test_" + "長" * length)[:length]
+        if field == "name":
+            request = UpdateMeRequest(name=value, introduction_data=original.introduction_data,
+                                      description_data=original.description_data)
+        else:
+            request = UpdateMeRequest(name=original.name, introduction_data={**original.introduction_data, field: value},
+                                      description_data=original.description_data)
+        status, message = self.user.update_me_with_status(token, request)
+        current = self.get_my_profile_and_verify(token)
+        stored = current.name if field == "name" else current.introduction_data.get(field, "")
+        if accepted:
+            assert status == 200, f"{field} {length} 字應被接受，實際 {status}：{message}"
+            assert len(stored) == length, f"{field} 應完整存入 {length} 字，實際存了 {len(stored)} 字"
+        else:
+            before = original.name if field == "name" else original.introduction_data.get(field, "")
+            assert status == 400, f"{field} {length} 字應被後端拒絕（400），實際 {status}，存了 {len(stored)} 字"
+            assert stored == before, f"{field} 被拒絕後資料不應改變"
+        return status

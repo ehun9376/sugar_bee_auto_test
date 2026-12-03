@@ -50,3 +50,15 @@ def test_my_photo_full_crud_flow(photo_slot, setting_image_service, user_api_ser
 @allure.severity(allure.severity_level.MINOR)
 def test_record_voice_intro_without_submit(microphone_granted, voice_intro_service, setting_voice_path, seconds):
     voice_intro_service.record_voice_intro_without_submit_and_verify(setting_voice_path, seconds)
+
+
+
+@allure.feature("Sugarbee UI Test")
+@allure.story("個人資料")
+@allure.title("暱稱超過上限時儲存失敗")
+@allure.description("前置用 API 備份個人資料；在自我介紹設定頁輸入超過 50 字的暱稱並儲存，確認跳出錯誤提示、停在原頁；"
+                    "另一筆檢查提示不應是後端英文原文（目前是，標為 xfail）；測完用 API 還原")
+@allure.severity(allure.severity_level.MINOR)
+def test_save_too_long_nickname(restore_my_profile, profile_service, setting_intro_path, length, expected_title,
+                                forbidden_fragments):
+    profile_service.save_too_long_nickname_and_verify(setting_intro_path, length, expected_title, forbidden_fragments)
